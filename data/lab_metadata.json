@@ -1,0 +1,190 @@
+{
+  "ospf-stub-bgp-dhcp": {
+    "title": "Enterprise Multi-Area OSPF, Stub/Totally Stubby & BGP Lab",
+    "subtitle": "Multi-Area OSPF (Area 0 / 10 / 20) + BGP AS 101–102 + DHCP LANs",
+    "category": "Routing & Core",
+    "featured": true,
+    "protocols": ["OSPF", "Stub / Totally Stubby", "BGP", "DHCP", "IPv4"],
+    "summary": "Designed a 16-node multi-router enterprise topology simulating core Area 0, branch Area 10 and Area 20 with Stub and Totally Stubby OSPF optimizations, external BGP peering (AS 101 ↔ AS 102), and automated DHCP IP assignment across two client LANs.",
+    "highlights": [
+      "Segmented OSPF Process 100 across Backbone Area 0 (R1), Area 10 (R3–R5), and Area 20 (R6–R8) to reduce LSA flooding and routing table size using Stub and Totally Stubby area configurations.",
+      "Configured eBGP peering between AS 101 (R1) and AS 102 (R2) with route exchange across the enterprise core.",
+      "Deployed DHCP pools on edge routers R5 (192.168.1.0) and R8 (192.168.2.0) serving six end hosts (PC1–PC6) across Switch1 and Switch2."
+    ],
+    "verification": [
+      "show ip ospf neighbor",
+      "show ip ospf database",
+      "show ip bgp summary",
+      "show ip dhcp binding",
+      "show ip route"
+    ]
+  },
+  "sbi-kotak-eigrp-bgp-acl": {
+    "title": "Multi-Bank Enterprise Isolation & Internet Edge (SBI & Kotak)",
+    "subtitle": "Dual EIGRP AS (100 / 200) + BGP (AS 300 ↔ AS 100) + ACL Policy Filtering",
+    "category": "Enterprise & Security",
+    "featured": true,
+    "protocols": ["EIGRP", "BGP", "ACL", "DHCP", "IPv4"],
+    "summary": "Simulated two isolated banking networks—SBI Bank (EIGRP 100) and Kotak Bank (EIGRP 200)—converging at a shared core/edge router (BGP 300) connected to an upstream ISP (BGP 100) hosting simulated public services (Google, YouTube, Facebook) controlled via ACLs.",
+    "highlights": [
+      "Built separate redundant branch topologies for SBI Bank (R2, R5, R6) in EIGRP AS 100 and Kotak Bank (R3, R7, R8) in EIGRP AS 200 with DHCP-enabled user segments.",
+      "Configured core router R1 (1.1.1.1) running BGP AS 300 + EIGRP 100/200 and peered with ISP router R4 (4.4.4.4) in BGP AS 100.",
+      "Implemented Access Control Lists (ACLs) to enforce inter-bank isolation and selectively permit or block access to simulated external web servers (142.250.183.14, 142.250.195.14, 157.240.22.35)."
+    ],
+    "verification": [
+      "show ip eigrp neighbors",
+      "show ip bgp",
+      "show access-lists",
+      "ping 142.250.183.14",
+      "traceroute 157.240.22.35"
+    ]
+  },
+  "ipsec-site-to-site-vpn": {
+    "title": "Site-to-Site IPsec VPN Tunnel (IKE Phase 1 & Phase 2)",
+    "subtitle": "Encrypted HQ-to-Branch Tunneling over Untrusted Transit Link",
+    "category": "Network Security",
+    "featured": true,
+    "protocols": ["IPsec", "IKEv1 / ISAKMP", "ACL", "Cisco IOS"],
+    "summary": "Configured a Site-to-Site IPsec VPN tunnel between two Cisco c7200 edge routers (R1: 192.168.12.1 ↔ R2: 192.168.12.2) to securely encrypt traffic between LAN 192.168.1.0/24 and LAN 192.168.2.0/24.",
+    "highlights": [
+      "Configured ISAKMP Phase 1 policy (3DES encryption, MD5 hash, pre-shared key authentication, Diffie-Hellman Group 2) and peer key bindings.",
+      "Defined extended ACL 'IPSEC' matching interesting site-to-site traffic (192.168.1.0/24 ↔ 192.168.2.0/24) and bound transform-set 'TS' (esp-3des esp-md5-hmac) via crypto map 'CMAP' on GigabitEthernet2/0.",
+      "Verified end-to-end encrypted communication between PC1 (192.168.1.2) and PC2 (192.168.2.2) and inspected Phase 1/Phase 2 security associations."
+    ],
+    "verification": [
+      "show crypto isakmp sa",
+      "show crypto ipsec sa",
+      "show crypto map",
+      "ping 192.168.2.2"
+    ]
+  },
+  "nat-static-dynamic-pat": {
+    "title": "Enterprise NAT Suite: Static NAT, Dynamic NAT & PAT (Overload)",
+    "subtitle": "26-Node Multi-Segment Address Translation Lab (Private ↔ Public IPv4)",
+    "category": "Edge & Address Translation",
+    "featured": true,
+    "protocols": ["NAT", "PAT", "ACL", "IPv4", "Cisco IOS"],
+    "summary": "Built a comprehensive 26-node GNS3 topology demonstrating all three IPv4 Network Address Translation modes—one-to-one Static NAT, pool-based Dynamic NAT, and port-overloaded PAT—across five Cisco c7200 routers, eight switches, and thirteen VPCS hosts.",
+    "highlights": [
+      "Configured Static NAT mappings translating internal hosts (192.168.1.x / 192.168.3.x) to dedicated public addresses (200.14.35.x / 200.14.36.x).",
+      "Implemented Dynamic NAT on R4 using ACL 6 (192.168.6.0/24) mapped to a public address pool (200.14.35.160–163).",
+      "Deployed PAT (NAT Overload) on R5 using ACL 3 (192.168.10.0/24) sharing the GigabitEthernet1/0 outside interface."
+    ],
+    "verification": [
+      "show ip nat translations",
+      "show ip nat statistics",
+      "show access-lists",
+      "debug ip nat"
+    ]
+  },
+  "eigrp-hsrp-vrrp-ha": {
+    "title": "EIGRP First-Hop Redundancy Lab (HSRP & VRRP High Availability)",
+    "subtitle": "Dual-Gateway Failover with Active/Standby Gateway Protocols",
+    "category": "High Availability",
+    "featured": true,
+    "protocols": ["EIGRP", "HSRP", "VRRP", "FHRP"],
+    "summary": "Implemented First-Hop Redundancy Protocols (HSRP and VRRP) combined with EIGRP dynamic routing across three Cisco c7200 routers (R1–R3), Switch1, and end hosts (PC1, PC2) to guarantee seamless default-gateway failover.",
+    "highlights": [
+      "Configured R2 and R3 as redundant default gateways facing Switch1 (g1/0) with virtual IP failover via HSRP and VRRP.",
+      "Established EIGRP uplinks from R2 and R3 to upstream router R1 (g1/0, g2/0) for redundant WAN path selection.",
+      "Tested link/router failure scenarios from PC1 and PC2 to validate sub-second/minimal packet-loss gateway convergence."
+    ],
+    "verification": [
+      "show standby brief",
+      "show vrrp brief",
+      "show ip eigrp neighbors",
+      "show ip route"
+    ]
+  },
+  "bgp-ospf-next-hop-ebgp-ibgp": {
+    "title": "BGP + OSPF Next-Hop Behavior Analysis (eBGP vs iBGP)",
+    "subtitle": "Multi-AS Transit Routing (BGP 100 / 200 / 300) & Next-Hop-Self Lab",
+    "category": "Routing & Core",
+    "featured": false,
+    "protocols": ["BGP", "OSPF", "eBGP / iBGP", "IPv4"],
+    "summary": "6-router BGP and OSPF lab built to analyze how BGP NEXT_HOP attributes behave across eBGP and iBGP boundaries (AS 100, AS 200, AS 300) and how OSPF IGP reachability and next-hop-self resolve recursive route lookups.",
+    "highlights": [
+      "Configured multi-AS BGP peering spanning AS 100, AS 200, and AS 300 across routers R1–R6.",
+      "Verified why eBGP updates rewrite the NEXT_HOP attribute while iBGP preserves external next-hop IPs by default.",
+      "Used OSPF underlay reachability and next-hop-self policies to eliminate unreachable next-hop entries in the BGP RIB."
+    ],
+    "verification": [
+      "show ip bgp",
+      "show ip bgp summary",
+      "show ip ospf neighbor",
+      "show ip route bgp"
+    ]
+  },
+  "bgp-four-as-peering": {
+    "title": "Multi-AS BGP Peering & OSPF Area Integration (AS 80–110)",
+    "subtitle": "Four Autonomous Systems with Loopback Peering & OSPF Area 0 / 10",
+    "category": "Routing & Core",
+    "featured": false,
+    "protocols": ["BGP", "OSPF", "IPv4"],
+    "summary": "Four-router multi-AS topology (R8–R11 in AS 80, AS 90, AS 100, AS 110) combining OSPF Area 0 and Area 10 with loopback-based eBGP peering (8.8.8.8, 9.9.9.9, 10.10.10.10, 11.11.11.11).",
+    "highlights": [
+      "Configured distinct BGP Autonomous Systems (AS 80, AS 90, AS 100, AS 110) on Cisco c7200 routers R8–R11.",
+      "Integrated OSPF Area 0 and Area 10 underlay connectivity with dedicated /32 loopback router IDs.",
+      "Verified AS_PATH propagation and inter-AS reachability across chained eBGP peers."
+    ],
+    "verification": [
+      "show ip bgp summary",
+      "show ip bgp",
+      "show ip ospf interface brief",
+      "traceroute 10.10.10.10"
+    ]
+  },
+  "bgp-ospf-eigrp-redistribution": {
+    "title": "Multi-Protocol Routing & Redistribution (BGP, OSPF & EIGRP)",
+    "subtitle": "Three-Router Protocol Interoperability Lab",
+    "category": "Routing & Core",
+    "featured": false,
+    "protocols": ["BGP", "OSPF", "EIGRP"],
+    "summary": "Focused three-router Cisco c7200 topology (R1 ↔ R2 ↔ R3) demonstrating route redistribution and metric translation across EIGRP, OSPF, and BGP domains.",
+    "highlights": [
+      "Configured separate routing domains on edge routers R1 and R3 with R2 acting as the redistribution boundary router.",
+      "Applied seed metrics and redistribution rules so prefixes flow cleanly between BGP, OSPF, and EIGRP."
+    ],
+    "verification": [
+      "show ip route",
+      "show ip protocols",
+      "show ip bgp",
+      "show ip ospf database"
+    ]
+  },
+  "eigrp-same-as-topology": {
+    "title": "EIGRP Single Autonomous System Convergence & Metric Lab",
+    "subtitle": "4-Router Linear EIGRP Topology & Feasibility Condition Study",
+    "category": "Routing & Core",
+    "featured": false,
+    "protocols": ["EIGRP", "IPv4"],
+    "summary": "Four-router Cisco c7200 linear topology (R1 ↔ R2 ↔ R3 ↔ R4) configured in the same EIGRP Autonomous System to inspect neighbor discovery, DUAL topology tables, and feasible distance / reported distance calculations.",
+    "highlights": [
+      "Verified EIGRP Hello/Hold timers, K-value matching, and adjacency formation across R1–R4.",
+      "Inspected EIGRP topology tables and successor/feasible-successor selection using Cisco show commands."
+    ],
+    "verification": [
+      "show ip eigrp neighbors",
+      "show ip eigrp topology",
+      "show ip route eigrp"
+    ]
+  },
+  "tcp-ssh-telnet-lab": {
+    "title": "Management Plane Security: TCP, SSH vs Telnet Lab",
+    "subtitle": "Secure Remote Device Administration & Packet Inspection",
+    "category": "Management & Diagnostics",
+    "featured": false,
+    "protocols": ["TCP", "SSH", "Telnet", "Wireshark"],
+    "summary": "Point-to-point Cisco c7200 router lab (R1 192.168.1.1 ↔ R2 192.168.1.20 over FastEthernet0/0) comparing plaintext Telnet sessions against encrypted SSH remote management using TCP handshake and Wireshark packet inspection.",
+    "highlights": [
+      "Configured VTY lines, local authentication, RSA key generation, and transport protocols to enforce SSH over insecure Telnet.",
+      "Analyzed TCP 3-way handshake, plaintext credential exposure in Telnet, and encrypted payload behavior in SSH captures."
+    ],
+    "verification": [
+      "show ip ssh",
+      "show ssh",
+      "show users",
+      "debug ip tcp transactions"
+    ]
+  }
+}

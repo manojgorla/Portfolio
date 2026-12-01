@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare Portfolio Templates — Manoj Kumar Gorla</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      background: #04060d;
+      color: #f1f5f9;
+      padding: 1.5rem 2rem 2.5rem;
+    }
+    .top-bar {
+      max-width: 1360px;
+      margin: 0 auto 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+    .sub {
+      margin: 0.25rem 0 0;
+      color: #94a3b8;
+      font-size: 0.92rem;
+    }
+    .grid {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+    .card {
+      background: #0a1020;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .card:hover {
+      border-color: #22d3ee;
+      transform: translateY(-2px);
+    }
+    .frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #03040a;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .frame-wrap iframe {
+      width: 1280px;
+      height: 800px;
+      border: none;
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    .card-foot {
+      padding: 1rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .card-foot h2 {
+      margin: 0 0 0.2rem;
+      font-size: 1.02rem;
+    }
+    .card-foot p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+    .open-btn {
+      flex-shrink: 0;
+      text-decoration: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: linear-gradient(95deg, #22d3ee, #7c3aed);
+      color: #03040a;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div>
+      <h1>Choose Your Portfolio Template</h1>
+      <p class="sub">All 4 templates use your live 10 GNS3 labs (85 devices, 76 links). Click <strong>Open Live</strong> on your favorite.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="frame-wrap">
+        <iframe src="index.html?template=obsidian" title="01 Obsidian Mesh"></iframe>
+      </div>
+      <div class="card-foot">
+        <div>
+          <h2>01 &middot; Obsidian Mesh</h2>
+          <p>Pitch-black NOC theme with glowing cyan &amp; violet network mesh.</p>
+        </div>
+        <a class="open-btn" href="index.html?template=obsidian">Open Live</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="frame-wrap">
+        <iframe src="index.html?template=terminal" title="02 Terminal NOC"></iframe>
+      </div>
+      <div class="card-foot">
+        <div>
+          <h2>02 &middot; Terminal NOC</h2>
+          <p>Emerald &amp; amber CLI operations look with monospace hero type.</p>
+        </div>
+        <a class="open-btn" href="index.html?template=terminal">Open Live</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="frame-wrap">
+        <iframe src="index.html?template=blueprint" title="03 Blueprint Light"></iframe>
+      </div>
+      <div class="card-foot">
+        <div>
+          <h2>03 &middot; Blueprint Light</h2>
+          <p>Crisp light engineering-blueprint grid + snapshot card for recruiters.</p>
+        </div>
+        <a class="open-btn" href="index.html?template=blueprint">Open Live</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="frame-wrap">
+        <iframe src="index.html?template=aurora" title="04 Aurora Split"></iframe>
+      </div>
+      <div class="card-foot">
+        <div>
+          <h2>04 &middot; Aurora Split</h2>
+          <p>Two-column dark hero with instant AS-MG protocol &amp; lab snapshot.</p>
+        </div>
+        <a class="open-btn" href="index.html?template=aurora">Open Live</a>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    function scaleFrames() {
+      document.querySelectorAll(".frame-wrap").forEach((wrap) => {
+        const iframe = wrap.querySelector("iframe");
+        const scale = wrap.clientWidth / 1280;
+        iframe.style.transform = "scale(" + scale + ")";
+      });
+    }
+    window.addEventListener("resize", scaleFrames);
+    scaleFrames();
+  </script>
+</body>
+</html>

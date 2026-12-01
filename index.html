@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manoj Kumar Gorla | Network Engineering &amp; Python Portfolio</title>
+  <meta name="description" content="Portfolio of Manoj Kumar Gorla — Computer Science graduate specializing in Cisco networking, 10 GNS3 enterprise topologies, IPsec VPNs, OSPF/BGP/EIGRP, NAT/PAT, Wireshark diagnostics, and Python automation." />
+  <link rel="canonical" href="https://manojgorla.github.io/Portfolio/" />
+  <meta property="og:url" content="https://manojgorla.github.io/Portfolio/" />
+  <meta property="og:title" content="Manoj Kumar Gorla | Network Engineering &amp; Python Portfolio" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-template="obsidian">
+  <!-- Fixed Animated Network Mesh Canvas -->
+  <canvas id="network-mesh" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <!-- Minimal NOC Navigation -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Manoj Kumar Gorla Home">
+        manojgorla<span class="brand-dot">.</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#profile"><span class="nav-num">01 /</span> ABOUT</a>
+        <a href="#stack"><span class="nav-num">02 /</span> SKILLS</a>
+        <a href="#topology"><span class="nav-num">03 /</span> GNS3 LABS</a>
+        <a href="#builds"><span class="nav-num">04 /</span> PYTHON</a>
+        <a href="#egress"><span class="nav-num">05 /</span> CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Viewport Interactive Mesh Hero -->
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-inner">
+          <p class="hero-kicker">NETWORK INFRASTRUCTURE &middot; CISCO GNS3 &middot; PYTHON &amp; SQL</p>
+          <h1 class="hero-name">Manoj Kumar <span class="name-accent">Gorla</span></h1>
+          <p class="hero-lead">
+            Designing &amp; troubleshooting OSPF, BGP, EIGRP, IPsec VPNs &amp; NAT across 10 enterprise GNS3 labs &mdash; backed by Python, SQL &amp; Wireshark.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#topology" class="btn btn-gradient">Explore GNS3 Labs</a>
+            <button type="button" id="open-resume-btn" class="btn btn-outline">
+              View Resume <span aria-hidden="true">&#8599;</span>
+            </button>
+          </div>
+
+          <div class="telemetry-pill" aria-label="Live portfolio telemetry">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>STATUS <strong class="up">ONLINE</strong></span>
+            <span class="sep">&middot;</span>
+            <span>LABS <strong id="stat-labs">10</strong></span>
+            <span class="sep">&middot;</span>
+            <span>DEVICES <strong id="stat-devices">85</strong></span>
+            <span class="sep">&middot;</span>
+            <span>LINKS <strong id="stat-links">76</strong></span>
+          </div>
+        </div>
+
+        <!-- Compact Bento Summary (shown in Aurora Split / Blueprint) -->
+        <aside class="hero-bento" aria-label="Quick portfolio snapshot">
+          <div class="bento-header">
+            <span class="bento-dot"></span>
+            <span>AS-MG // QUICK SNAPSHOT</span>
+          </div>
+          <div class="bento-stats">
+            <div><strong>10</strong><span>GNS3 Labs</span></div>
+            <div><strong>85</strong><span>Virtual Devices</span></div>
+            <div><strong>76</strong><span>Interface Links</span></div>
+            <div><strong>2025</strong><span>B.E. CSE Grad</span></div>
+          </div>
+          <div class="bento-tags">
+            <span>OSPF</span><span>BGP</span><span>EIGRP</span><span>IPsec</span><span>NAT/PAT</span><span>HSRP/VRRP</span><span>Python</span><span>SQL</span>
+          </div>
+        </aside>
+      </div>
+
+      <a href="#profile" class="scroll-cue" aria-label="Scroll to Profile">SCROLL</a>
+    </section>
+
+    <!-- 01 / ABOUT -->
+    <section id="profile" class="section container">
+      <div class="section-header">
+        <p class="section-kicker">01 / ABOUT</p>
+        <h2>Background &amp; Credentials</h2>
+        <p class="section-desc">
+          Computer Science Engineering graduate (2025) with strong foundational expertise in computer networking, TCP/IP protocols, Cisco IOS lab implementation, SQL, and Python scripting&mdash;ready to support IT infrastructure, NOC, and digital workspace operations.
+        </p>
+      </div>
+
+      <div class="credentials-grid">
+        <div class="cred-column">
+          <h3 class="column-title">Education</h3>
+          <div class="glass-card timeline-card">
+            <span class="timeline-date">2021 &ndash; 2025</span>
+            <h4>B.E. in Computer Science and Engineering</h4>
+            <p class="muted">J.N.N Institute of Engineering, Chennai &middot; CGPA: 7.4</p>
+          </div>
+          <div class="glass-card timeline-card">
+            <span class="timeline-date">2019 &ndash; 2021</span>
+            <h4>Class XII (MPC: Mathematics, Physics, Chemistry)</h4>
+            <p class="muted">Krishna Chaitanya Junior College, Nellore &middot; GPA: 8.8</p>
+          </div>
+          <div class="glass-card timeline-card">
+            <span class="timeline-date">2018 &ndash; 2019</span>
+            <h4>Class X (Secondary School Certificate)</h4>
+            <p class="muted">Rathnam High School, Nellore &middot; GPA: 8.8</p>
+          </div>
+        </div>
+
+        <div class="cred-column">
+          <h3 class="column-title">Certifications &amp; Training</h3>
+          <div class="glass-card timeline-card">
+            <span class="timeline-date">NETWORKING</span>
+            <h4>CCNA Training</h4>
+            <p class="muted">Tungabhadra Networks Pvt. Ltd. &mdash; Hands-on routing, switching, and enterprise lab implementation.</p>
+          </div>
+          <div class="glass-card timeline-card">
+            <span class="timeline-date">PROGRAMMING</span>
+            <h4>Python for Data Science &amp; C/Python Certifications</h4>
+            <p class="muted">MOOC Certification from NPTEL &amp; Swayam; Certified in Python &amp; C Language by PrepInsta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / SKILLS -->
+    <section id="stack" class="section container">
+      <div class="section-header">
+        <p class="section-kicker">02 / SKILLS</p>
+        <h2>Core Protocols, Devices &amp; Code</h2>
+      </div>
+
+      <div class="skills-grid">
+        <article class="glass-card skill-card">
+          <h3>Routing &amp; Switching</h3>
+          <div class="tag-cloud">
+            <span>IPv4 &amp; Subnetting</span>
+            <span>TCP/IP</span>
+            <span>OSPF (Multi-Area / Stub)</span>
+            <span>BGP (eBGP / iBGP)</span>
+            <span>EIGRP</span>
+            <span>VLAN &amp; SVI</span>
+            <span>EtherChannel (LACP / PAgP)</span>
+            <span>HSRP / VRRP</span>
+          </div>
+        </article>
+
+        <article class="glass-card skill-card">
+          <h3>Security &amp; Edge Services</h3>
+          <div class="tag-cloud">
+            <span>Site-to-Site IPsec VPN</span>
+            <span>IKEv1 / ISAKMP</span>
+            <span>Standard &amp; Extended ACLs</span>
+            <span>NAT (Static / Dynamic / PAT)</span>
+            <span>DHCP</span>
+            <span>DNS</span>
+            <span>SSH vs Telnet</span>
+          </div>
+        </article>
+
+        <article class="glass-card skill-card">
+          <h3>Hardware &amp; Diagnostics</h3>
+          <div class="tag-cloud">
+            <span>Cisco Catalyst 3850</span>
+            <span>Cisco 2900 Routers</span>
+            <span>Cisco c7200 (GNS3)</span>
+            <span>GNS3</span>
+            <span>Wireshark</span>
+            <span>traceroute &amp; ping</span>
+            <span>Cisco IOS CLI</span>
+          </div>
+        </article>
+
+        <article class="glass-card skill-card">
+          <h3>Programming &amp; Databases</h3>
+          <div class="tag-cloud">
+            <span>Python</span>
+            <span>SQL</span>
+            <span>C Language</span>
+            <span>JSON Topology Parsing</span>
+            <span>VS Code</span>
+            <span>Git &amp; GitHub</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 / GNS3 LABS -->
+    <section id="topology" class="section container">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">03 / GNS3 LABS</p>
+          <h2>Interactive GNS3 Network Labs</h2>
+          <p class="section-desc">
+            Every topology below is parsed directly from my <code>.gns3</code> project files. Click <strong>Inspect Topology</strong> to zoom, pan, click routers/switches to inspect interfaces, and view verification CLI &amp; IOS configs.
+          </p>
+        </div>
+
+        <div class="filter-bar" id="protocol-filters" role="group" aria-label="Filter labs by protocol">
+          <button class="filter-btn active" data-filter="all">All Labs</button>
+          <button class="filter-btn" data-filter="BGP">BGP</button>
+          <button class="filter-btn" data-filter="OSPF">OSPF</button>
+          <button class="filter-btn" data-filter="EIGRP">EIGRP</button>
+          <button class="filter-btn" data-filter="IPsec">IPsec</button>
+          <button class="filter-btn" data-filter="NAT">NAT / PAT</button>
+          <button class="filter-btn" data-filter="HSRP">HSRP / VRRP</button>
+          <button class="filter-btn" data-filter="ACL">ACL</button>
+          <button class="filter-btn" data-filter="DHCP">DHCP</button>
+          <button class="filter-btn" data-filter="SSH">SSH / TCP</button>
+        </div>
+      </div>
+
+      <div class="labs-grid" id="labs-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- 04 / PYTHON -->
+    <section id="builds" class="section container">
+      <div class="section-header">
+        <p class="section-kicker">04 / PYTHON</p>
+        <h2>Python GNS3 Topology Parser</h2>
+        <p class="section-desc">
+          Built <code>scripts/parse_gns3.py</code> in Python so this portfolio never relies on static screenshots&mdash;it reads raw <code>.gns3</code> JSON topologies and generates clean node graphs, link maps, and CLI note blocks automatically.
+        </p>
+      </div>
+
+      <div class="glass-card automation-card">
+        <div class="automation-info">
+          <h3>Pipeline Architecture</h3>
+          <ul class="check-list">
+            <li>Scans <code>labs/*.gns3</code> and classifies Cisco <code>c7200</code> routers, Ethernet switches, and VPCS endpoints.</li>
+            <li>Extracts link endpoints with exact interface ports (<code>g1/0</code>, <code>g2/0</code>, <code>f0/0</code>, <code>e0</code>) and area/subnet labels.</li>
+            <li>Separates multi-line Cisco IOS configuration notes (IPsec Phase 1/2, Dynamic NAT, PAT Overload) into inspectable CLI drawers.</li>
+            <li>Exports structured JSON/JS consumed live by the interactive SVG topology renderer.</li>
+          </ul>
+        </div>
+        <div class="terminal-box" aria-label="CLI usage example">
+          <div class="terminal-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">parse_gns3.py &mdash; CLI Output</span>
+          </div>
+          <pre><code>$ python scripts/parse_gns3.py
+Generated 10 labs -&gt; labs.json and labs.js
+  - ospf-stub-bgp-dhcp: 16 nodes (8R/2S/6PC), 15 links
+  - sbi-kotak-eigrp-bgp-acl: 14 nodes (8R/2S/4PC), 15 links
+  - ipsec-site-to-site-vpn: 4 nodes (2R/0S/2PC), 3 links, 2 CLI notes
+  - nat-static-dynamic-pat: 26 nodes (5R/8S/13PC), 22 links, 2 CLI notes
+  - eigrp-hsrp-vrrp-ha: 6 nodes (3R/1S/2PC), 6 links
+  - bgp-ospf-next-hop-ebgp-ibgp: 6 nodes (6R/0S/0PC), 6 links
+  - ... (10 labs total: 85 virtual devices, 76 links)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / CONTACT -->
+    <section id="egress" class="section container">
+      <div class="glass-card contact-card">
+        <div>
+          <p class="section-kicker">05 / CONTACT</p>
+          <h2>Get In Touch</h2>
+          <p class="section-desc">
+            Open to entry-level Network Engineer, NOC Analyst, Digital Workspace Services, and IT Infrastructure roles.
+          </p>
+          <p class="languages-line"><strong>Languages:</strong> English &middot; Telugu &middot; Tamil</p>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:manojchowdary.gorla@gmail.com" class="contact-item">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">manojchowdary.gorla@gmail.com</span>
+          </a>
+          <button type="button" class="contact-item copy-btn" id="copy-email-btn" data-copy="manojchowdary.gorla@gmail.com">
+            <span class="contact-label">Quick Action</span>
+            <span class="contact-value" id="copy-email-label">Copy Email Address</span>
+          </button>
+          <a href="tel:+918712265518" class="contact-item">
+            <span class="contact-label">Phone</span>
+            <span class="contact-value">+91 8712265518</span>
+          </a>
+          <a href="https://www.linkedin.com/in/gorlamanojkumar" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">linkedin.com/in/gorlamanojkumar</span>
+          </a>
+          <a href="https://github.com/manojgorla" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/manojgorla</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Manoj Kumar Gorla &middot; AS-MG</span>
+      <span>10 GNS3 Topologies &middot; Python + SVG Engine</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Topology Modal -->
+  <div class="modal-backdrop" id="topology-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="modal-category">GNS3 Topology</span>
+          <h2 id="modal-title">Lab Title</h2>
+          <p id="modal-subtitle" class="muted"></p>
+        </div>
+        <div class="modal-header-actions">
+          <a id="modal-download" href="#" download class="btn btn-outline btn-sm">Download .gns3</a>
+          <button type="button" class="icon-close" id="modal-close" aria-label="Close topology viewer">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="canvas-pane">
+          <div class="canvas-toolbar">
+            <span class="toolbar-hint">Click any router, switch, or PC to inspect its links &middot; Drag to pan</span>
+            <div class="zoom-controls">
+              <button type="button" id="zoom-out" title="Zoom out">&minus;</button>
+              <button type="button" id="zoom-reset" title="Reset view">Reset</button>
+              <button type="button" id="zoom-in" title="Zoom in">+</button>
+            </div>
+          </div>
+          <div class="svg-stage" id="modal-svg-stage"></div>
+        </div>
+
+        <aside class="inspector-pane">
+          <div class="inspector-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="overview">Overview &amp; Nodes</button>
+            <button type="button" class="tab-btn" data-tab="cli">Verification &amp; Config</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-overview">
+            <div id="node-inspector-box" class="node-inspector">
+              <h4>Device Inspector</h4>
+              <p class="muted">Select a node in the topology diagram to view its platform and interface connections.</p>
+            </div>
+
+            <div class="inspector-block">
+              <h4>Architecture Highlights</h4>
+              <ul id="modal-highlights" class="check-list"></ul>
+            </div>
+
+            <div class="inspector-block">
+              <h4>All Interface Links</h4>
+              <div id="modal-links-list" class="links-table"></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-cli">
+            <div class="inspector-block">
+              <h4>Cisco IOS Verification Commands</h4>
+              <div id="modal-verification" class="cli-pills"></div>
+            </div>
+
+            <div class="inspector-block" id="modal-notes-wrapper">
+              <h4>Extracted GNS3 Config Notes</h4>
+              <div id="modal-notes"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Quick-View Modal -->
+  <div class="modal-backdrop" id="resume-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal-shell resume-shell">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">CURRICULUM VITAE &middot; AS-MG</span>
+          <h2 id="resume-modal-title">Manoj Kumar Gorla</h2>
+          <p class="muted">manojchowdary.gorla@gmail.com &middot; +91 8712265518 &middot; github.com/manojgorla</p>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" id="print-resume-btn" class="btn btn-gradient btn-sm">Print / Save PDF</button>
+          <button type="button" class="icon-close" id="resume-close" aria-label="Close resume modal">&times;</button>
+        </div>
+      </div>
+
+      <div class="resume-body">
+        <div class="resume-section">
+          <h3>Summary</h3>
+          <p>Motivated Computer Science Engineering graduate (2025) seeking Network Infrastructure, NOC, and Digital Workspace Services roles. Strong foundational expertise in computer networking, TCP/IP protocol suite, Python scripting, and SQL database management.</p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Education</h3>
+          <ul>
+            <li><strong>B.E. Computer Science and Engineering</strong> &mdash; J.N.N Institute of Engineering, Chennai (2021&ndash;2025) | CGPA: 7.4</li>
+            <li><strong>Class XII (MPC)</strong> &mdash; Krishna Chaitanya Junior College, Nellore (2019&ndash;2021) | GPA: 8.8</li>
+            <li><strong>Class X (SSC)</strong> &mdash; Rathnam High School, Nellore (2018&ndash;2019) | GPA: 8.8</li>
+          </ul>
+        </div>
+
+        <div class="resume-section">
+          <h3>Key Projects &amp; GNS3 Labs</h3>
+          <ul>
+            <li><strong>GNS3 Enterprise Network Simulation &amp; Routing Labs (10 Topologies):</strong> Multi-area OSPF (Stub / Totally Stubby), eBGP &amp; iBGP peering, EIGRP, HSRP/VRRP high availability, Static/Dynamic NAT &amp; PAT, DHCP, and Wireshark packet analysis.</li>
+            <li><strong>Multi-Branch Connectivity &amp; Security using IPsec VPN:</strong> Site-to-Site IKEv1/ISAKMP &amp; ESP IPsec tunnels, extended ACLs, and inter-bank isolation (SBI &amp; Kotak topology).</li>
+            <li><strong>Python GNS3 Topology Parser:</strong> Automated JSON/SVG parser converting <code>.gns3</code> files into live interactive diagrams.</li>
+          </ul>
+        </div>
+
+        <div class="resume-section">
+          <h3>Technical Skills</h3>
+          <p><strong>Networking:</strong> IPv4, Subnetting, TCP/IP, DNS, DHCP, VLAN, SVI, OSPF, BGP, EIGRP, EtherChannel, LACP, PAgP, HSRP, VRRP, IPsec, NAT, ACL<br/>
+          <strong>Programming &amp; Tools:</strong> Python, SQL, C, Cisco Catalyst 3850, Cisco 2900/c7200, GNS3, Wireshark, traceroute, VS Code</p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Certifications</h3>
+          <ul>
+            <li>CCNA Training &mdash; Tungabhadra Networks Pvt. Ltd.</li>
+            <li>Python for Data Science &mdash; NPTEL &amp; Swayam MOOC</li>
+            <li>Python Programming &amp; C Language &mdash; PrepInsta</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
