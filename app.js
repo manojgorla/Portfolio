@@ -578,7 +578,7 @@
           <article class="drawer-lab-card" data-slug="${escapeHtml(lab.slug)}" data-open-lab="${escapeHtml(lab.slug)}" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(lab.title)} topology">
             <div class="lab-top-meta">
               <span class="lab-index">${numStr}</span>
-              <span class="lab-meta-badge">${escapeHtml(lab.category.toUpperCase())} &middot; ${s.totalNodes} NODES &middot; ${s.links} LINKS</span>
+              <span class="lab-meta-badge">${escapeHtml(lab.category.toUpperCase())} &middot; ${s.totalNodes} NODES</span>
             </div>
             <h3>${escapeHtml(lab.title)}</h3>
             <p class="lab-subtitle">${escapeHtml(lab.subtitle)}</p>

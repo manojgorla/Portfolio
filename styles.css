@@ -996,21 +996,26 @@ code {
 .lab-top-meta {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 0.85rem;
   margin-bottom: 1.05rem;
 }
 
 .lab-index {
+  flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 0.84rem;
   font-weight: 700;
+  line-height: 1.35;
   color: var(--cyan);
 }
 
 .lab-meta-badge {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  line-height: 1.35;
+  letter-spacing: 0.07em;
+  text-align: right;
   color: var(--text-muted);
 }
 
@@ -1854,6 +1859,15 @@ code {
 
   .lab-content {
     padding: 1.25rem 1.2rem 1.15rem;
+  }
+
+  .lab-top-meta {
+    gap: 0.75rem;
+  }
+
+  .lab-meta-badge {
+    font-size: 0.67rem;
+    letter-spacing: 0.05em;
   }
 
   .automation-card,
