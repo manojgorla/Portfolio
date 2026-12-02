@@ -308,15 +308,32 @@
       .replace(/"/g, "&quot;");
   }
 
+  function animateStatValue(el, target) {
+    if (!el) return;
+    const prefersReduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || target <= 0) {
+      el.textContent = String(target);
+      return;
+    }
+    const duration = 650;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   function updateSummaryStats() {
     const totalDevices = labs.reduce((sum, lab) => sum + (lab.stats?.totalNodes || 0), 0);
     const totalLinks = labs.reduce((sum, lab) => sum + (lab.stats?.links || 0), 0);
-    const statLabs = document.getElementById("stat-labs");
-    const statDevices = document.getElementById("stat-devices");
-    const statLinks = document.getElementById("stat-links");
-    if (statLabs) statLabs.textContent = String(labs.length);
-    if (statDevices) statDevices.textContent = String(totalDevices);
-    if (statLinks) statLinks.textContent = String(totalLinks);
+    animateStatValue(document.getElementById("stat-labs"), labs.length);
+    animateStatValue(document.getElementById("stat-devices"), totalDevices);
+    animateStatValue(document.getElementById("stat-links"), totalLinks);
   }
 
   function renderNodeIcon(node) {
@@ -681,28 +698,57 @@
     renderNodeInspector(lab, null);
     renderModalStage();
 
-    modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
+    openModalBackdrop(modal);
+  }
+
+  function openModalBackdrop(backdrop) {
+    if (!backdrop) return;
+    if (backdrop._closeTimer) {
+      clearTimeout(backdrop._closeTimer);
+      backdrop._closeTimer = null;
+    }
+    backdrop.hidden = false;
+    backdrop.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        backdrop.classList.add("is-open");
+      });
+    });
+  }
+
+  function closeModalBackdrop(backdrop, onDone) {
+    if (!backdrop) return;
+    backdrop.classList.remove("is-open");
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    const prefersReduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      backdrop.hidden = true;
+      if (onDone) onDone();
+      return;
+    }
+    backdrop._closeTimer = setTimeout(() => {
+      backdrop.hidden = true;
+      backdrop._closeTimer = null;
+      if (onDone) onDone();
+    }, 240);
   }
 
   function closeModal() {
-    modal.hidden = true;
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    currentLab = null;
+    closeModalBackdrop(modal, () => {
+      currentLab = null;
+    });
   }
 
   function openResumeModal() {
-    resumeModal.hidden = false;
-    resumeModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    openModalBackdrop(resumeModal);
   }
 
   function closeResumeModal() {
-    resumeModal.hidden = true;
-    resumeModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    closeModalBackdrop(resumeModal);
   }
 
   // Filter buttons
@@ -712,6 +758,7 @@
       btn.classList.add("active");
       activeFilter = btn.getAttribute("data-filter") || "all";
       renderLabs();
+      observeReveals(labsGrid);
     });
   });
 
@@ -1115,10 +1162,88 @@
     });
   }
 
+  // Scroll progress bar, header scroll state & reveal-on-scroll observer
+  let revealObserver = null;
+
+  function initScrollEffects() {
+    const progressBar = document.getElementById("scroll-progress");
+    const header = document.querySelector(".site-header");
+    let ticking = false;
+
+    function updateScrollUI() {
+      ticking = false;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBar) {
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      if (header) {
+        header.classList.toggle("scrolled", scrollTop > 36);
+      }
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScrollUI);
+        }
+      },
+      { passive: true }
+    );
+    updateScrollUI();
+  }
+
+  function observeReveals(scopeRoot) {
+    const root = scopeRoot || document;
+    const targets = root.querySelectorAll(
+      ".section-header, .timeline-card, .skill-card, .lab-card, .automation-card, .contact-card, .contact-item"
+    );
+    if (!targets.length) return;
+
+    const prefersReduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced || typeof IntersectionObserver !== "function") {
+      targets.forEach((el) => {
+        el.classList.remove("reveal");
+        el.classList.add("is-visible");
+      });
+      return;
+    }
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+    }
+
+    targets.forEach((el, idx) => {
+      if (el.classList.contains("is-visible")) return;
+      el.classList.add("reveal");
+      const delay = (idx % 6) * 55;
+      el.style.setProperty("--reveal-delay", `${delay}ms`);
+      revealObserver.observe(el);
+    });
+  }
+
   initMobileNav();
   initTemplateSwitcher();
   initNetworkMesh();
   updateSummaryStats();
   renderLabs();
+  initScrollEffects();
+  observeReveals();
   initVisitNotification();
 })();
