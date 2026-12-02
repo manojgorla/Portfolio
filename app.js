@@ -288,17 +288,22 @@
   /* =========================================================
      2. Portfolio Labs & Interactive SVG Topology Viewer
      ========================================================= */
-  const DEFAULT_VISIBLE_LABS = 2;
+  const DEFAULT_VISIBLE_LABS = 4;
   const labs = Array.isArray(window.PORTFOLIO_LABS) ? window.PORTFOLIO_LABS : [];
   const labsGrid = document.getElementById("labs-grid");
   const toggleLabsBtn = document.getElementById("toggle-labs-btn");
+  const labsDrawer = document.getElementById("labs-drawer");
+  const labsDrawerList = document.getElementById("labs-drawer-list");
+  const labsDrawerTitle = document.getElementById("labs-drawer-title");
+  const labsDrawerKicker = document.getElementById("labs-drawer-kicker");
+  const labsDrawerClose = document.getElementById("labs-drawer-close");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const modal = document.getElementById("topology-modal");
   const modalStage = document.getElementById("modal-svg-stage");
   const resumeModal = document.getElementById("resume-modal");
 
   let activeFilter = "all";
-  let showAllLabs = false;
+  let remainingLabs = [];
   let currentLab = null;
   let selectedNodeId = null;
   let viewTransform = { scale: 1, tx: 0, ty: 0 };
@@ -551,6 +556,43 @@
     `;
   }
 
+  function renderLabsDrawer(list) {
+    if (!labsDrawerList) return;
+    if (labsDrawerTitle) {
+      labsDrawerTitle.textContent = `More Topologies (${list.length})`;
+    }
+    if (labsDrawerKicker) {
+      const scope = activeFilter === "all" ? "GNS3" : activeFilter.toUpperCase();
+      labsDrawerKicker.textContent = `REMAINING ${scope} LABS`;
+    }
+
+    labsDrawerList.innerHTML = list
+      .map((lab, idx) => {
+        const s = lab.stats;
+        const numStr = String(DEFAULT_VISIBLE_LABS + idx + 1).padStart(2, "0");
+        const protocolsHtml = (lab.protocols || [])
+          .map((p) => `<span class="protocol-tag">${escapeHtml(p)}</span>`)
+          .join("");
+
+        return `
+          <article class="drawer-lab-card" data-slug="${escapeHtml(lab.slug)}" data-open-lab="${escapeHtml(lab.slug)}" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(lab.title)} topology">
+            <div class="lab-top-meta">
+              <span class="lab-index">${numStr}</span>
+              <span class="lab-meta-badge">${escapeHtml(lab.category.toUpperCase())} &middot; ${s.totalNodes} NODES &middot; ${s.links} LINKS</span>
+            </div>
+            <h3>${escapeHtml(lab.title)}</h3>
+            <p class="lab-subtitle">${escapeHtml(lab.subtitle)}</p>
+            <p class="lab-summary">${escapeHtml(lab.summary)}</p>
+            <div class="drawer-card-foot">
+              <div class="protocol-list">${protocolsHtml}</div>
+              <span class="lab-open-arrow" aria-hidden="true">Inspect &#8599;</span>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
   function renderLabs() {
     const filtered = labs.filter((lab) => {
       if (activeFilter === "all") return true;
@@ -558,20 +600,19 @@
       return (lab.protocols || []).some((p) => p.toLowerCase().includes(needle));
     });
 
-    const hasOverflow = filtered.length > DEFAULT_VISIBLE_LABS;
-    const visibleLabs =
-      !showAllLabs && hasOverflow ? filtered.slice(0, DEFAULT_VISIBLE_LABS) : filtered;
+    const visibleLabs = filtered.slice(0, DEFAULT_VISIBLE_LABS);
+    remainingLabs = filtered.slice(DEFAULT_VISIBLE_LABS);
+    const hasRemaining = remainingLabs.length > 0;
 
     if (toggleLabsBtn) {
-      toggleLabsBtn.hidden = !hasOverflow;
-      toggleLabsBtn.setAttribute("aria-expanded", showAllLabs ? "true" : "false");
-      if (hasOverflow) {
-        const remaining = filtered.length - DEFAULT_VISIBLE_LABS;
-        toggleLabsBtn.textContent = showAllLabs
-          ? "Show Fewer \u2191"
-          : `More Topologies (+${remaining}) \u2193`;
+      toggleLabsBtn.hidden = !hasRemaining;
+      toggleLabsBtn.setAttribute("aria-expanded", "false");
+      if (hasRemaining) {
+        toggleLabsBtn.textContent = `More Topologies (+${remainingLabs.length}) \u2192`;
       }
     }
+
+    renderLabsDrawer(remainingLabs);
 
     labsGrid.innerHTML = visibleLabs
       .map((lab, idx) => {
@@ -769,27 +810,60 @@
     closeModalBackdrop(resumeModal);
   }
 
-  // Filter buttons & More Topologies toggle
+  function openLabsDrawer() {
+    if (!labsDrawer || !remainingLabs.length) return;
+    if (toggleLabsBtn) toggleLabsBtn.setAttribute("aria-expanded", "true");
+    openModalBackdrop(labsDrawer);
+  }
+
+  function closeLabsDrawer(keepBodyLock) {
+    if (!labsDrawer) return;
+    if (toggleLabsBtn) toggleLabsBtn.setAttribute("aria-expanded", "false");
+    closeModalBackdrop(labsDrawer, () => {
+      if (keepBodyLock) document.body.style.overflow = "hidden";
+    });
+    if (keepBodyLock) document.body.style.overflow = "hidden";
+  }
+
+  // Filter buttons & Remaining Labs Drawer trigger
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       activeFilter = btn.getAttribute("data-filter") || "all";
-      showAllLabs = false;
       renderLabs();
       observeReveals(labsGrid);
     });
   });
 
   if (toggleLabsBtn) {
-    toggleLabsBtn.addEventListener("click", () => {
-      showAllLabs = !showAllLabs;
-      renderLabs();
-      observeReveals(labsGrid);
-      if (!showAllLabs) {
-        const topoSection = document.getElementById("topology");
-        if (topoSection) {
-          topoSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    toggleLabsBtn.addEventListener("click", openLabsDrawer);
+  }
+  if (labsDrawerClose) {
+    labsDrawerClose.addEventListener("click", () => closeLabsDrawer(false));
+  }
+  if (labsDrawer) {
+    labsDrawer.addEventListener("click", (e) => {
+      if (e.target === labsDrawer) closeLabsDrawer(false);
+    });
+  }
+  if (labsDrawerList) {
+    labsDrawerList.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-open-lab]");
+      if (trigger) {
+        const slug = trigger.getAttribute("data-open-lab");
+        closeLabsDrawer(true);
+        openLabModal(slug);
+      }
+    });
+    labsDrawerList.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest("[data-open-lab]");
+        if (card) {
+          e.preventDefault();
+          const slug = card.getAttribute("data-open-lab");
+          closeLabsDrawer(true);
+          openLabModal(slug);
         }
       }
     });
@@ -837,6 +911,7 @@
     if (e.key === "Escape") {
       if (!modal.hidden) closeModal();
       if (resumeModal && !resumeModal.hidden) closeResumeModal();
+      if (labsDrawer && !labsDrawer.hidden) closeLabsDrawer(false);
     }
   });
 

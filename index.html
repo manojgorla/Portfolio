@@ -303,8 +303,8 @@
       </div>
 
       <div class="labs-actions" id="labs-actions">
-        <button type="button" id="toggle-labs-btn" class="btn btn-outline" aria-expanded="false">
-          More Topologies (+8)
+        <button type="button" id="toggle-labs-btn" class="btn btn-outline" aria-expanded="false" aria-controls="labs-drawer">
+          More Topologies (+6)
         </button>
         <a href="https://github.com/manojgorla/Portfolio/tree/main/labs" target="_blank" rel="noopener noreferrer" class="btn btn-outline labs-github-btn">
           All labs on GitHub <span aria-hidden="true">&#8594;</span>
@@ -516,6 +516,23 @@ Generated 10 labs -&gt; labs.json and labs.js
             <li>Python Programming &amp; C Language &mdash; PrepInsta</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Remaining GNS3 Labs Drawer -->
+  <div class="drawer-backdrop" id="labs-drawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="labs-drawer-title">
+    <div class="drawer-shell">
+      <div class="drawer-header">
+        <div>
+          <span class="modal-kicker" id="labs-drawer-kicker">ADDITIONAL LABS &middot; GNS3</span>
+          <h2 id="labs-drawer-title">More Topologies</h2>
+          <p class="muted" id="labs-drawer-subtitle">Tap any topology to inspect nodes, interfaces, and Cisco IOS configs.</p>
+        </div>
+        <button type="button" class="icon-close" id="labs-drawer-close" aria-label="Close remaining topologies drawer">&times;</button>
+      </div>
+      <div class="drawer-body" id="labs-drawer-list">
+        <!-- Populated dynamically by app.js -->
       </div>
     </div>
   </div>
