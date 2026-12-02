@@ -42,6 +42,10 @@
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
+    const isMobileViewport = width < 768;
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mouse = { x: width * 0.5, y: height * 0.5, active: false };
 
     const tags = [
@@ -55,7 +59,9 @@
       "VLAN · SVI",
     ];
 
-    const count = Math.min(86, Math.max(46, Math.floor((width * height) / 17000)));
+    const count = isMobileViewport
+      ? Math.min(40, Math.max(24, Math.floor((width * height) / 22000)))
+      : Math.min(86, Math.max(46, Math.floor((width * height) / 17000)));
     const nodes = Array.from({ length: count }, (_, idx) => {
       const depth = 0.35 + Math.random() * 0.85;
       const isHub = idx % 9 === 0;
@@ -78,7 +84,8 @@
     });
 
     // Live packets traveling between connected nodes
-    const packets = Array.from({ length: 16 }, () => ({
+    const packetCount = isMobileViewport ? 8 : 16;
+    const packets = Array.from({ length: packetCount }, () => ({
       from: 0,
       to: 1,
       progress: Math.random(),
@@ -125,6 +132,11 @@
     }
 
     function drawFrame(t) {
+      if (document.hidden) {
+        if (!prefersReducedMotion) requestAnimationFrame(drawFrame);
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
       const palette = getActivePalette();
       const isLight = document.body.getAttribute("data-template") === "blueprint";
@@ -265,7 +277,9 @@
         }
       }
 
-      requestAnimationFrame(drawFrame);
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(drawFrame);
+      }
     }
 
     requestAnimationFrame(drawFrame);
@@ -756,19 +770,49 @@
     });
   });
 
-  // Zoom & Pan controls
+  // Zoom & Pan controls (mouse, wheel, touch drag & pinch-to-zoom)
+  function applyStageTransform() {
+    const g = modalStage.querySelector("svg > g");
+    if (g) {
+      g.setAttribute("transform", `translate(${viewTransform.tx} ${viewTransform.ty}) scale(${viewTransform.scale})`);
+    }
+  }
+
+  function clampScale(nextScale) {
+    return Math.min(2.6, Math.max(0.6, +nextScale.toFixed(2)));
+  }
+
+  function getSvgPanFactor() {
+    if (!currentLab || !currentLab.viewBox) return 1;
+    const w = modalStage.clientWidth || 1;
+    const h = modalStage.clientHeight || 1;
+    return Math.max(currentLab.viewBox.width / w, currentLab.viewBox.height / h);
+  }
+
   document.getElementById("zoom-in").addEventListener("click", () => {
-    viewTransform.scale = Math.min(2.6, +(viewTransform.scale + 0.25).toFixed(2));
-    renderModalStage();
+    viewTransform.scale = clampScale(viewTransform.scale + 0.25);
+    applyStageTransform();
   });
   document.getElementById("zoom-out").addEventListener("click", () => {
-    viewTransform.scale = Math.max(0.6, +(viewTransform.scale - 0.25).toFixed(2));
-    renderModalStage();
+    viewTransform.scale = clampScale(viewTransform.scale - 0.25);
+    applyStageTransform();
   });
   document.getElementById("zoom-reset").addEventListener("click", () => {
     viewTransform = { scale: 1, tx: 0, ty: 0 };
-    renderModalStage();
+    applyStageTransform();
   });
+
+  modalStage.addEventListener(
+    "wheel",
+    (e) => {
+      if (!currentLab) return;
+      e.preventDefault();
+      const step = e.deltaY < 0 ? 0.14 : -0.14;
+      viewTransform.scale = clampScale(viewTransform.scale + step);
+      applyStageTransform();
+    },
+    { passive: false }
+  );
 
   let dragging = false;
   let dragStart = { x: 0, y: 0 };
@@ -779,19 +823,245 @@
   });
   window.addEventListener("mousemove", (e) => {
     if (!dragging || !currentLab) return;
-    const dx = e.clientX - dragStart.x;
-    const dy = e.clientY - dragStart.y;
+    const factor = getSvgPanFactor();
+    const dx = (e.clientX - dragStart.x) * factor;
+    const dy = (e.clientY - dragStart.y) * factor;
     dragStart = { x: e.clientX, y: e.clientY };
     viewTransform.tx += dx;
     viewTransform.ty += dy;
-    const g = modalStage.querySelector("svg > g");
-    if (g) {
-      g.setAttribute("transform", `translate(${viewTransform.tx} ${viewTransform.ty}) scale(${viewTransform.scale})`);
-    }
+    applyStageTransform();
   });
   window.addEventListener("mouseup", () => {
     dragging = false;
   });
+
+  // Touch pan & two-finger pinch zoom for mobile/tablets
+  let touchMode = null;
+  let touchPanStart = { x: 0, y: 0 };
+  let touchMoved = false;
+  let pinchStartDist = 0;
+  let pinchStartScale = 1;
+  let pinchMid = { x: 0, y: 0 };
+
+  function getTouchDist(t1, t2) {
+    return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+  }
+
+  modalStage.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!currentLab) return;
+      if (e.touches.length === 1) {
+        touchMode = "pan";
+        touchMoved = false;
+        touchPanStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      } else if (e.touches.length === 2) {
+        touchMode = "pinch";
+        touchMoved = true;
+        pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+        pinchStartScale = viewTransform.scale;
+        pinchMid = {
+          x: (e.touches[0].clientX + e.touches[1].clientX) / 2,
+          y: (e.touches[0].clientY + e.touches[1].clientY) / 2,
+        };
+      }
+    },
+    { passive: true }
+  );
+
+  modalStage.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!currentLab || !touchMode) return;
+      if (touchMode === "pan" && e.touches.length === 1) {
+        const rawDx = e.touches[0].clientX - touchPanStart.x;
+        const rawDy = e.touches[0].clientY - touchPanStart.y;
+        if (!touchMoved && Math.hypot(rawDx, rawDy) < 6) return;
+        touchMoved = true;
+        e.preventDefault();
+        const factor = getSvgPanFactor();
+        viewTransform.tx += rawDx * factor;
+        viewTransform.ty += rawDy * factor;
+        touchPanStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        applyStageTransform();
+      } else if (touchMode === "pinch" && e.touches.length === 2) {
+        e.preventDefault();
+        const dist = getTouchDist(e.touches[0], e.touches[1]);
+        if (pinchStartDist > 0) {
+          viewTransform.scale = clampScale(pinchStartScale * (dist / pinchStartDist));
+        }
+        const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        const factor = getSvgPanFactor();
+        viewTransform.tx += (midX - pinchMid.x) * factor;
+        viewTransform.ty += (midY - pinchMid.y) * factor;
+        pinchMid = { x: midX, y: midY };
+        applyStageTransform();
+      }
+    },
+    { passive: false }
+  );
+
+  modalStage.addEventListener("touchend", (e) => {
+    if (e.touches.length === 0) {
+      touchMode = null;
+      touchMoved = false;
+    } else if (e.touches.length === 1) {
+      touchMode = "pan";
+      touchPanStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }
+  });
+
+  // Mobile navigation menu drawer
+  function initMobileNav() {
+    const toggle = document.getElementById("nav-toggle");
+    const nav = document.getElementById("primary-nav");
+    if (!toggle || !nav) return;
+
+    function setOpen(open) {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    toggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setOpen(!nav.classList.contains("open"));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (nav.classList.contains("open") && !e.target.closest(".nav-inner")) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        setOpen(false);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768 && nav.classList.contains("open")) {
+        setOpen(false);
+      }
+    });
+  }
+
+  // Silent portfolio visit email notification via FormSubmit.co
+  function detectDeviceProfile() {
+    const ua = navigator.userAgent || "";
+    const width = window.innerWidth || screen.width || 0;
+    const touchPoints = navigator.maxTouchPoints || 0;
+
+    let deviceType = "Laptop / Desktop";
+    if (/Mobi|Android|iPhone|iPod/i.test(ua) || (width <= 768 && touchPoints > 0)) {
+      deviceType = "Mobile";
+    } else if (/iPad|Tablet/i.test(ua) || (width > 768 && width <= 1024 && touchPoints > 1)) {
+      deviceType = "Tablet";
+    }
+
+    let browser = "Unknown Browser";
+    if (/Edg\//i.test(ua)) browser = "Microsoft Edge";
+    else if (/OPR\/|Opera/i.test(ua)) browser = "Opera";
+    else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = "Google Chrome";
+    else if (/Firefox\//i.test(ua)) browser = "Mozilla Firefox";
+    else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = "Safari";
+
+    let os = "Unknown OS";
+    if (/Windows NT/i.test(ua)) os = "Windows";
+    else if (/Android/i.test(ua)) os = "Android";
+    else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+    else if (/Mac OS X/i.test(ua)) os = "macOS";
+    else if (/Linux/i.test(ua)) os = "Linux";
+
+    return { deviceType, browser, os, ua };
+  }
+
+  function initVisitNotification() {
+    const NOTIFY_ENDPOINT = "https://formsubmit.co/ajax/manojchowdary.gorla@gmail.com";
+    const SESSION_KEY = "mg_visit_notified";
+    const COOLDOWN_KEY = "mg_visit_notified_at";
+    const COOLDOWN_MS = 30 * 60 * 1000;
+
+    // Skip embedded previews (e.g. preview.html iframes) and automated crawlers
+    if (window.self !== window.top) return;
+    const ua = navigator.userAgent || "";
+    if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless/i.test(ua)) {
+      return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const forceTest = params.get("test_notify") === "1";
+    const host = window.location.hostname || "";
+    const isLocalEnv =
+      window.location.protocol === "file:" ||
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "";
+
+    if (isLocalEnv && !forceTest) return;
+
+    if (!forceTest) {
+      try {
+        if (sessionStorage.getItem(SESSION_KEY) === "1") return;
+        const lastSent = Number(localStorage.getItem(COOLDOWN_KEY) || "0");
+        if (lastSent && Date.now() - lastSent < COOLDOWN_MS) return;
+      } catch {
+        /* ignore storage restrictions */
+      }
+    }
+
+    const profile = detectDeviceProfile();
+    let timezone = "Unknown";
+    try {
+      timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown";
+    } catch {
+      timezone = "Unknown";
+    }
+
+    const now = new Date();
+    const payload = {
+      _subject: `Portfolio Visit (${profile.deviceType}) — manojgorla.github.io`,
+      _template: "table",
+      _captcha: "false",
+      Device: `${profile.deviceType} (${screen.width}x${screen.height}, viewport ${window.innerWidth}x${window.innerHeight})`,
+      Browser_OS: `${profile.browser} on ${profile.os}`,
+      Referrer: document.referrer || "Direct / Bookmark",
+      Page_URL: window.location.href,
+      Timezone: timezone,
+      Language: navigator.language || "Unknown",
+      Visited_At: `${now.toLocaleString()} (${now.toISOString()})`,
+      User_Agent: profile.ua,
+    };
+
+    setTimeout(() => {
+      fetch(NOTIFY_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      })
+        .then((res) => {
+          if (!res.ok) return;
+          try {
+            sessionStorage.setItem(SESSION_KEY, "1");
+            localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+          } catch {
+            /* ignore storage restrictions */
+          }
+        })
+        .catch(() => {
+          /* fail silently so visitor experience is unaffected */
+        });
+    }, 1200);
+  }
 
   // Copy email helper
   const copyBtn = document.getElementById("copy-email-btn");
@@ -845,8 +1115,10 @@
     });
   }
 
+  initMobileNav();
   initTemplateSwitcher();
   initNetworkMesh();
   updateSummaryStats();
   renderLabs();
+  initVisitNotification();
 })();

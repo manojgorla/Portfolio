@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#03040a" />
   <title>Manoj Kumar Gorla | Network Engineering &amp; Python Portfolio</title>
   <meta name="description" content="Portfolio of Manoj Kumar Gorla — Computer Science graduate specializing in Cisco networking, 10 GNS3 enterprise topologies, IPsec VPNs, OSPF/BGP/EIGRP, NAT/PAT, Wireshark diagnostics, and Python automation." />
   <link rel="canonical" href="https://manojgorla.github.io/Portfolio/" />
@@ -21,7 +22,19 @@
       <a href="#top" class="brand" aria-label="Manoj Kumar Gorla Home">
         manojgorla<span class="brand-dot">.</span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
         <a href="#profile"><span class="nav-num">01 /</span> ABOUT</a>
         <a href="#stack"><span class="nav-num">02 /</span> SKILLS</a>
         <a href="#topology"><span class="nav-num">03 /</span> GNS3 LABS</a>
@@ -50,14 +63,13 @@
           </div>
 
           <div class="telemetry-pill" aria-label="Live portfolio telemetry">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>STATUS <strong class="up">ONLINE</strong></span>
+            <span class="tele-item"><span class="pulse-dot" aria-hidden="true"></span><span>STATUS <strong class="up">ONLINE</strong></span></span>
             <span class="sep">&middot;</span>
-            <span>LABS <strong id="stat-labs">10</strong></span>
+            <span class="tele-item"><span>LABS <strong id="stat-labs">10</strong></span></span>
             <span class="sep">&middot;</span>
-            <span>DEVICES <strong id="stat-devices">85</strong></span>
+            <span class="tele-item"><span>DEVICES <strong id="stat-devices">85</strong></span></span>
             <span class="sep">&middot;</span>
-            <span>LINKS <strong id="stat-links">76</strong></span>
+            <span class="tele-item"><span>LINKS <strong id="stat-links">76</strong></span></span>
           </div>
         </div>
 
@@ -322,7 +334,7 @@ Generated 10 labs -&gt; labs.json and labs.js
       <div class="modal-body">
         <div class="canvas-pane">
           <div class="canvas-toolbar">
-            <span class="toolbar-hint">Click any router, switch, or PC to inspect its links &middot; Drag to pan</span>
+            <span class="toolbar-hint">Tap or click a device to inspect &middot; Drag to pan &middot; Scroll or pinch to zoom</span>
             <div class="zoom-controls">
               <button type="button" id="zoom-out" title="Zoom out">&minus;</button>
               <button type="button" id="zoom-reset" title="Reset view">Reset</button>
