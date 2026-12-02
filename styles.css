@@ -372,10 +372,7 @@ code {
 }
 
 .name-accent {
-  background: linear-gradient(95deg, #f8fafc 0%, #a5f3fc 52%, #c4b5fd 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
 }
 
 .hero-lead {
@@ -2297,11 +2294,6 @@ body[data-template="aurora"] #network-mesh {
 
 .hero-name {
   animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
-}
-
-.name-accent {
-  background-size: 200% auto;
-  animation: shimmerGradient 7s ease-in-out infinite;
 }
 
 .hero-lead {
