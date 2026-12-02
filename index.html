@@ -33,14 +33,13 @@
       >
         <span class="nav-toggle-bar"></span>
         <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
       </button>
       <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
-        <a href="#profile"><span class="nav-num">01 /</span> ABOUT</a>
-        <a href="#stack"><span class="nav-num">02 /</span> SKILLS</a>
+        <a href="#profile"><span class="nav-num">01 /</span> PROFILE</a>
+        <a href="#stack"><span class="nav-num">02 /</span> TOPOLOGY</a>
         <a href="#topology"><span class="nav-num">03 /</span> GNS3 LABS</a>
         <a href="#builds"><span class="nav-num">04 /</span> PYTHON</a>
-        <a href="#egress"><span class="nav-num">05 /</span> CONTACT</a>
+        <a href="#egress"><span class="nav-num">05 /</span> EGRESS</a>
       </nav>
     </div>
   </header>
@@ -50,21 +49,23 @@
     <section class="hero">
       <div class="container hero-layout">
         <div class="hero-inner">
-          <p class="hero-kicker">NETWORK INFRASTRUCTURE &middot; CISCO GNS3 &middot; PYTHON &amp; SQL</p>
+          <p class="hero-kicker" data-scramble="true">NETWORK INFRASTRUCTURE &middot; CISCO GNS3 &middot; PYTHON</p>
           <h1 class="hero-name">Manoj Kumar <span class="name-accent">Gorla</span></h1>
           <p class="hero-lead">
             Designing &amp; troubleshooting OSPF, BGP, EIGRP, IPsec VPNs &amp; NAT across 10 enterprise GNS3 labs &mdash; backed by Python, SQL &amp; Wireshark.
           </p>
 
           <div class="hero-actions">
-            <a href="#topology" class="btn btn-gradient">Explore GNS3 Labs</a>
+            <a href="#topology" class="btn btn-gradient">Trace the Labs</a>
             <button type="button" id="open-resume-btn" class="btn btn-outline">
-              View Resume <span aria-hidden="true">&#8599;</span>
+              Resume <span aria-hidden="true">&#8599;</span>
             </button>
           </div>
 
           <div class="telemetry-pill" aria-label="Live portfolio telemetry">
-            <span class="tele-item"><span class="pulse-dot" aria-hidden="true"></span><span>STATUS <strong class="up">ONLINE</strong></span></span>
+            <span class="tele-item"><span class="pulse-dot" aria-hidden="true"></span><span>NODE <strong>AS-MG</strong></span></span>
+            <span class="sep">&middot;</span>
+            <span class="tele-item"><span>STATUS <strong class="up">UP</strong></span></span>
             <span class="sep">&middot;</span>
             <span class="tele-item"><span>LABS <strong id="stat-labs">10</strong></span></span>
             <span class="sep">&middot;</span>
@@ -95,47 +96,104 @@
       <a href="#profile" class="scroll-cue" aria-label="Scroll to Profile">SCROLL</a>
     </section>
 
-    <!-- 01 / ABOUT -->
+    <!-- 01 / PROFILE -->
     <section id="profile" class="section container">
-      <div class="section-header">
-        <p class="section-kicker">01 / ABOUT</p>
-        <h2>Background &amp; Credentials</h2>
-        <p class="section-desc">
-          Computer Science Engineering graduate (2025) with strong foundational expertise in computer networking, TCP/IP protocols, Cisco IOS lab implementation, SQL, and Python scripting&mdash;ready to support IT infrastructure, NOC, and digital workspace operations.
-        </p>
+      <div class="profile-intro">
+        <div class="section-header">
+          <p class="section-kicker" data-scramble="true">NODE 01 // PROFILE</p>
+          <h2>Engineering the <span class="heading-accent">Network</span></h2>
+          <p class="section-desc">
+            Computer Science Engineering graduate (2025) with strong foundational expertise in computer networking, TCP/IP protocols, Cisco IOS lab implementation, SQL, and Python scripting&mdash;ready to support IT infrastructure, NOC, and digital workspace operations.
+          </p>
+        </div>
+
+        <div class="glass-card noc-bento" aria-label="Network engineering metrics">
+          <div class="noc-bento-grid">
+            <div class="noc-stat-tile">
+              <strong class="noc-stat-val" data-count="10">10</strong>
+              <span>GNS3 LABS</span>
+            </div>
+            <div class="noc-stat-tile">
+              <strong class="noc-stat-val" data-count="85">85</strong>
+              <span>DEVICES</span>
+            </div>
+            <div class="noc-stat-tile">
+              <strong class="noc-stat-val" data-count="76">76</strong>
+              <span>LINKS</span>
+            </div>
+            <div class="noc-stat-tile">
+              <strong class="noc-stat-val" data-count="7.4" data-decimals="1">7.4</strong>
+              <span>B.E. CGPA</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="credentials-grid">
         <div class="cred-column">
-          <h3 class="column-title">Education</h3>
-          <div class="glass-card timeline-card">
-            <span class="timeline-date">2021 &ndash; 2025</span>
-            <h4>B.E. in Computer Science and Engineering</h4>
-            <p class="muted">J.N.N Institute of Engineering, Chennai &middot; CGPA: 7.4</p>
-          </div>
-          <div class="glass-card timeline-card">
-            <span class="timeline-date">2019 &ndash; 2021</span>
-            <h4>Class XII (MPC: Mathematics, Physics, Chemistry)</h4>
-            <p class="muted">Krishna Chaitanya Junior College, Nellore &middot; GPA: 8.8</p>
-          </div>
-          <div class="glass-card timeline-card">
-            <span class="timeline-date">2018 &ndash; 2019</span>
-            <h4>Class X (Secondary School Certificate)</h4>
-            <p class="muted">Rathnam High School, Nellore &middot; GPA: 8.8</p>
+          <h3 class="column-title">Education Trunk</h3>
+          <div class="noc-trunk">
+            <div class="glass-card timeline-card trunk-node">
+              <span class="trunk-dot" aria-hidden="true"></span>
+              <div class="trunk-row">
+                <div>
+                  <span class="timeline-date">2021 &ndash; 2025</span>
+                  <h4>B.E. in Computer Science and Engineering</h4>
+                  <p class="muted">J.N.N Institute of Engineering, Chennai &middot; CGPA: 7.4</p>
+                </div>
+                <span class="trunk-tag">B.E. CSE</span>
+              </div>
+            </div>
+            <div class="glass-card timeline-card trunk-node">
+              <span class="trunk-dot" aria-hidden="true"></span>
+              <div class="trunk-row">
+                <div>
+                  <span class="timeline-date">2019 &ndash; 2021</span>
+                  <h4>Class XII (MPC: Mathematics, Physics, Chemistry)</h4>
+                  <p class="muted">Krishna Chaitanya Junior College, Nellore &middot; GPA: 8.8</p>
+                </div>
+                <span class="trunk-tag">MPC</span>
+              </div>
+            </div>
+            <div class="glass-card timeline-card trunk-node">
+              <span class="trunk-dot" aria-hidden="true"></span>
+              <div class="trunk-row">
+                <div>
+                  <span class="timeline-date">2018 &ndash; 2019</span>
+                  <h4>Class X (Secondary School Certificate)</h4>
+                  <p class="muted">Rathnam High School, Nellore &middot; GPA: 8.8</p>
+                </div>
+                <span class="trunk-tag">SSC</span>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="cred-column">
           <h3 class="column-title">Certifications &amp; Training</h3>
-          <div class="glass-card timeline-card">
-            <span class="timeline-date">NETWORKING</span>
-            <h4>CCNA Training</h4>
-            <p class="muted">Tungabhadra Networks Pvt. Ltd. &mdash; Hands-on routing, switching, and enterprise lab implementation.</p>
-          </div>
-          <div class="glass-card timeline-card">
-            <span class="timeline-date">PROGRAMMING</span>
-            <h4>Python for Data Science &amp; C/Python Certifications</h4>
-            <p class="muted">MOOC Certification from NPTEL &amp; Swayam; Certified in Python &amp; C Language by PrepInsta.</p>
+          <div class="noc-trunk">
+            <div class="glass-card timeline-card trunk-node">
+              <span class="trunk-dot dot-emerald" aria-hidden="true"></span>
+              <div class="trunk-row">
+                <div>
+                  <span class="timeline-date">NETWORKING</span>
+                  <h4>CCNA Training</h4>
+                  <p class="muted">Tungabhadra Networks Pvt. Ltd. &mdash; Hands-on routing, switching, and enterprise lab implementation.</p>
+                </div>
+                <span class="trunk-tag">CISCO IOS</span>
+              </div>
+            </div>
+            <div class="glass-card timeline-card trunk-node">
+              <span class="trunk-dot dot-violet" aria-hidden="true"></span>
+              <div class="trunk-row">
+                <div>
+                  <span class="timeline-date">PROGRAMMING</span>
+                  <h4>Python for Data Science &amp; C/Python Certifications</h4>
+                  <p class="muted">MOOC Certification from NPTEL &amp; Swayam; Certified in Python &amp; C Language by PrepInsta.</p>
+                </div>
+                <span class="trunk-tag">NPTEL &middot; PYTHON</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -144,13 +202,16 @@
     <!-- 02 / SKILLS -->
     <section id="stack" class="section container">
       <div class="section-header">
-        <p class="section-kicker">02 / SKILLS</p>
-        <h2>Core Protocols, Devices &amp; Code</h2>
+        <p class="section-kicker" data-scramble="true">NODE 02 // 10.10 SKILLS</p>
+        <h2>Topology <span class="heading-accent">Map</span></h2>
       </div>
 
       <div class="skills-grid">
         <article class="glass-card skill-card">
-          <h3>Routing &amp; Switching</h3>
+          <div class="skill-card-head">
+            <h3>Routing &amp; Switching</h3>
+            <span class="node-count">8 nodes</span>
+          </div>
           <div class="tag-cloud">
             <span>IPv4 &amp; Subnetting</span>
             <span>TCP/IP</span>
@@ -164,7 +225,10 @@
         </article>
 
         <article class="glass-card skill-card">
-          <h3>Security &amp; Edge Services</h3>
+          <div class="skill-card-head">
+            <h3>Security &amp; Edge Services</h3>
+            <span class="node-count">7 nodes</span>
+          </div>
           <div class="tag-cloud">
             <span>Site-to-Site IPsec VPN</span>
             <span>IKEv1 / ISAKMP</span>
@@ -177,7 +241,10 @@
         </article>
 
         <article class="glass-card skill-card">
-          <h3>Hardware &amp; Diagnostics</h3>
+          <div class="skill-card-head">
+            <h3>Hardware &amp; Diagnostics</h3>
+            <span class="node-count">7 nodes</span>
+          </div>
           <div class="tag-cloud">
             <span>Cisco Catalyst 3850</span>
             <span>Cisco 2900 Routers</span>
@@ -190,7 +257,10 @@
         </article>
 
         <article class="glass-card skill-card">
-          <h3>Programming &amp; Databases</h3>
+          <div class="skill-card-head">
+            <h3>Programming &amp; Databases</h3>
+            <span class="node-count">6 nodes</span>
+          </div>
           <div class="tag-cloud">
             <span>Python</span>
             <span>SQL</span>
@@ -207,8 +277,8 @@
     <section id="topology" class="section container">
       <div class="section-header">
         <div>
-          <p class="section-kicker">03 / GNS3 LABS</p>
-          <h2>Interactive GNS3 Network Labs</h2>
+          <p class="section-kicker" data-scramble="true">NODE 03 // 10.20 GNS3 LABS</p>
+          <h2>Deployed <span class="heading-accent">Topologies</span></h2>
           <p class="section-desc">
             Every topology below is parsed directly from my <code>.gns3</code> project files. Click <strong>Inspect Topology</strong> to zoom, pan, click routers/switches to inspect interfaces, and view verification CLI &amp; IOS configs.
           </p>
@@ -236,8 +306,8 @@
     <!-- 04 / PYTHON -->
     <section id="builds" class="section container">
       <div class="section-header">
-        <p class="section-kicker">04 / PYTHON</p>
-        <h2>Python GNS3 Topology Parser</h2>
+        <p class="section-kicker" data-scramble="true">NODE 04 // 10.30 AUTOMATION</p>
+        <h2>Python <span class="heading-accent">Topology Parser</span></h2>
         <p class="section-desc">
           Built <code>scripts/parse_gns3.py</code> in Python so this portfolio never relies on static screenshots&mdash;it reads raw <code>.gns3</code> JSON topologies and generates clean node graphs, link maps, and CLI note blocks automatically.
         </p>
@@ -246,7 +316,7 @@
       <div class="glass-card automation-card">
         <div class="automation-info">
           <h3>Pipeline Architecture</h3>
-          <ul class="check-list">
+          <ul class="check-list trunk-list">
             <li>Scans <code>labs/*.gns3</code> and classifies Cisco <code>c7200</code> routers, Ethernet switches, and VPCS endpoints.</li>
             <li>Extracts link endpoints with exact interface ports (<code>g1/0</code>, <code>g2/0</code>, <code>f0/0</code>, <code>e0</code>) and area/subnet labels.</li>
             <li>Separates multi-line Cisco IOS configuration notes (IPsec Phase 1/2, Dynamic NAT, PAT Overload) into inspectable CLI drawers.</li>
@@ -277,8 +347,8 @@ Generated 10 labs -&gt; labs.json and labs.js
     <section id="egress" class="section container">
       <div class="glass-card contact-card">
         <div>
-          <p class="section-kicker">05 / CONTACT</p>
-          <h2>Get In Touch</h2>
+          <p class="section-kicker" data-scramble="true">NODE 05 // EGRESS</p>
+          <h2>Establish <span class="heading-accent">Connection</span></h2>
           <p class="section-desc">
             Open to entry-level Network Engineer, NOC Analyst, Digital Workspace Services, and IT Infrastructure roles.
           </p>
