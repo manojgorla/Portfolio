@@ -288,14 +288,17 @@
   /* =========================================================
      2. Portfolio Labs & Interactive SVG Topology Viewer
      ========================================================= */
+  const DEFAULT_VISIBLE_LABS = 2;
   const labs = Array.isArray(window.PORTFOLIO_LABS) ? window.PORTFOLIO_LABS : [];
   const labsGrid = document.getElementById("labs-grid");
+  const toggleLabsBtn = document.getElementById("toggle-labs-btn");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const modal = document.getElementById("topology-modal");
   const modalStage = document.getElementById("modal-svg-stage");
   const resumeModal = document.getElementById("resume-modal");
 
   let activeFilter = "all";
+  let showAllLabs = false;
   let currentLab = null;
   let selectedNodeId = null;
   let viewTransform = { scale: 1, tx: 0, ty: 0 };
@@ -555,7 +558,22 @@
       return (lab.protocols || []).some((p) => p.toLowerCase().includes(needle));
     });
 
-    labsGrid.innerHTML = filtered
+    const hasOverflow = filtered.length > DEFAULT_VISIBLE_LABS;
+    const visibleLabs =
+      !showAllLabs && hasOverflow ? filtered.slice(0, DEFAULT_VISIBLE_LABS) : filtered;
+
+    if (toggleLabsBtn) {
+      toggleLabsBtn.hidden = !hasOverflow;
+      toggleLabsBtn.setAttribute("aria-expanded", showAllLabs ? "true" : "false");
+      if (hasOverflow) {
+        const remaining = filtered.length - DEFAULT_VISIBLE_LABS;
+        toggleLabsBtn.textContent = showAllLabs
+          ? "Show Fewer \u2191"
+          : `More Topologies (+${remaining}) \u2193`;
+      }
+    }
+
+    labsGrid.innerHTML = visibleLabs
       .map((lab, idx) => {
         const s = lab.stats;
         const numStr = String(idx + 1).padStart(2, "0");
@@ -751,16 +769,31 @@
     closeModalBackdrop(resumeModal);
   }
 
-  // Filter buttons
+  // Filter buttons & More Topologies toggle
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       activeFilter = btn.getAttribute("data-filter") || "all";
+      showAllLabs = false;
       renderLabs();
       observeReveals(labsGrid);
     });
   });
+
+  if (toggleLabsBtn) {
+    toggleLabsBtn.addEventListener("click", () => {
+      showAllLabs = !showAllLabs;
+      renderLabs();
+      observeReveals(labsGrid);
+      if (!showAllLabs) {
+        const topoSection = document.getElementById("topology");
+        if (topoSection) {
+          topoSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  }
 
   // Open topology modal via click or keyboard Enter/Space on card
   labsGrid.addEventListener("click", (e) => {

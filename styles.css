@@ -837,6 +837,19 @@ code {
   gap: 1.45rem;
 }
 
+.labs-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.labs-actions .btn[hidden] {
+  display: none;
+}
+
 .lab-card {
   position: relative;
   display: flex;
@@ -1720,8 +1733,11 @@ code {
   }
 
   .hero {
-    padding: 5.9rem 0 3.2rem;
-    min-height: auto;
+    min-height: 100svh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    padding: 5.5rem 0 4.25rem;
   }
 
   .hero-kicker {
@@ -1753,11 +1769,62 @@ code {
   }
 
   .scroll-cue {
-    display: none;
+    display: block;
+    right: 5vw;
+    bottom: 1.5rem;
   }
 
   .section {
-    padding: 3rem 0;
+    position: relative;
+    min-height: calc(100svh - 4.25rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 0 5.5rem;
+  }
+
+  .section + .section {
+    margin-top: 2.5rem;
+    padding-top: 5.75rem;
+  }
+
+  .section + .section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(34, 211, 238, 0.28) 30%,
+      rgba(124, 58, 237, 0.28) 70%,
+      transparent 100%
+    );
+  }
+
+  body[data-template="blueprint"] .section + .section::before {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(37, 99, 235, 0.22) 30%,
+      rgba(14, 165, 233, 0.22) 70%,
+      transparent 100%
+    );
+  }
+
+  .profile-intro {
+    margin-bottom: 3.25rem;
+    gap: 1.5rem;
+  }
+
+  .credentials-grid {
+    gap: 2.5rem;
+  }
+
+  .skills-grid {
+    gap: 1.35rem;
   }
 
   .filter-bar {
@@ -1778,8 +1845,12 @@ code {
     padding: 0.46rem 0.9rem;
   }
 
+  .labs-grid {
+    gap: 1.35rem;
+  }
+
   .lab-card {
-    min-height: 300px;
+    min-height: auto;
   }
 
   .lab-watermark {
@@ -1876,6 +1947,12 @@ code {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
+  }
+
+  .labs-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 1.5rem;
   }
 
   .telemetry-pill {

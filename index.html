@@ -280,12 +280,12 @@
           <p class="section-kicker" data-scramble="true">NODE 03 // 10.20 GNS3 LABS</p>
           <h2>Deployed <span class="heading-accent">Topologies</span></h2>
           <p class="section-desc">
-            Every topology below is parsed directly from my <code>.gns3</code> project files. Click <strong>Inspect Topology</strong> to zoom, pan, click routers/switches to inspect interfaces, and view verification CLI &amp; IOS configs.
+            Parsed directly from my <code>.gns3</code> project files. Highlighting featured labs below &mdash; tap <strong>Inspect</strong> on any topology to view interfaces &amp; IOS configs.
           </p>
         </div>
 
         <div class="filter-bar" id="protocol-filters" role="group" aria-label="Filter labs by protocol">
-          <button class="filter-btn active" data-filter="all">All Labs</button>
+          <button class="filter-btn active" data-filter="all">Featured / All</button>
           <button class="filter-btn" data-filter="BGP">BGP</button>
           <button class="filter-btn" data-filter="OSPF">OSPF</button>
           <button class="filter-btn" data-filter="EIGRP">EIGRP</button>
@@ -300,6 +300,15 @@
 
       <div class="labs-grid" id="labs-grid">
         <!-- Populated dynamically by app.js -->
+      </div>
+
+      <div class="labs-actions" id="labs-actions">
+        <button type="button" id="toggle-labs-btn" class="btn btn-outline" aria-expanded="false">
+          More Topologies (+8)
+        </button>
+        <a href="https://github.com/manojgorla/Portfolio/tree/main/labs" target="_blank" rel="noopener noreferrer" class="btn btn-outline labs-github-btn">
+          All labs on GitHub <span aria-hidden="true">&#8594;</span>
+        </a>
       </div>
     </section>
 
