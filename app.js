@@ -657,19 +657,33 @@
         const protocolsHtml = (lab.protocols || [])
           .map((p) => `<span class="protocol-tag">${escapeHtml(p)}</span>`)
           .join("");
+        const delayMs = Math.min(idx, 8) * 55;
 
         return `
-          <article class="drawer-lab-card" data-slug="${escapeHtml(lab.slug)}" data-open-lab="${escapeHtml(lab.slug)}" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(lab.title)} topology">
-            <div class="lab-top-meta">
-              <span class="lab-index">${numStr}</span>
-              <span class="lab-meta-badge">${escapeHtml(lab.category.toUpperCase())} &middot; ${s.totalNodes} NODES</span>
+          <article class="drawer-lab-card" style="--drawer-delay: ${delayMs}ms;" data-slug="${escapeHtml(lab.slug)}" data-open-lab="${escapeHtml(lab.slug)}" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(lab.title)} topology">
+            <div class="lab-hover-bg" aria-hidden="true">
+              <div class="lab-topo-ghost">${renderTopologySvg(lab, false)}</div>
+              ${renderConceptHud(lab)}
             </div>
-            <h3>${escapeHtml(lab.title)}</h3>
-            <p class="lab-subtitle">${escapeHtml(lab.subtitle)}</p>
-            <p class="lab-summary">${escapeHtml(lab.summary)}</p>
-            <div class="drawer-card-foot">
+
+            <span class="lab-watermark" aria-hidden="true">${numStr}</span>
+
+            <div class="drawer-card-content">
+              <div class="lab-top-meta">
+                <span class="lab-index">${numStr}</span>
+                <span class="lab-meta-badge">${escapeHtml(lab.category.toUpperCase())} &middot; ${s.totalNodes} NODES</span>
+              </div>
+              <h3>${escapeHtml(lab.title)}</h3>
+              <p class="lab-subtitle">${escapeHtml(lab.subtitle)}</p>
+              <p class="lab-summary">${escapeHtml(lab.summary)}</p>
               <div class="protocol-list">${protocolsHtml}</div>
-              <span class="lab-open-arrow" aria-hidden="true">Inspect &#8599;</span>
+              <div class="lab-footer drawer-card-foot">
+                <span class="lab-status">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span>VERIFIED &middot; ${s.links} LINKS</span>
+                </span>
+                <span class="lab-open-arrow" aria-hidden="true">Inspect &#8599;</span>
+              </div>
             </div>
           </article>
         `;
