@@ -2575,6 +2575,7 @@ body[data-template="aurora"] #network-mesh {
 
 .drawer-lab-card {
   position: relative;
+  flex-shrink: 0;
   overflow: hidden;
   padding: 1.2rem 1.25rem;
   border-radius: 18px;
@@ -2590,6 +2591,15 @@ body[data-template="aurora"] #network-mesh {
     border-color 0.24s ease,
     background 0.24s ease,
     box-shadow 0.24s ease;
+}
+
+.drawer-lab-card .lab-hover-bg {
+  opacity: 0.52;
+  transform: scale(1);
+}
+
+.drawer-lab-card .lab-topo-ghost {
+  opacity: 0.28;
 }
 
 .drawer-backdrop.is-open .drawer-lab-card {
@@ -2630,8 +2640,13 @@ body[data-template="aurora"] #network-mesh {
 
 .drawer-lab-card:hover .lab-hover-bg,
 .drawer-lab-card:focus-visible .lab-hover-bg {
-  opacity: 0.92;
-  transform: scale(1);
+  opacity: 0.96;
+  transform: scale(1.01);
+}
+
+.drawer-lab-card:hover .lab-topo-ghost,
+.drawer-lab-card:focus-visible .lab-topo-ghost {
+  opacity: 0.36;
 }
 
 .drawer-card-content {

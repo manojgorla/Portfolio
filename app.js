@@ -580,12 +580,14 @@
     } else if (slug.toLowerCase().includes("vtp") || slug.toLowerCase().includes("etherchannel")) {
       // VTP Domain Sync + Multi-Link LACP / PAgP EtherChannel Bundle
       motif = `
+        <circle cx="200" cy="120" r="68" fill="none" stroke="rgba(34,211,238,0.28)" stroke-width="1.2" stroke-dasharray="5 6" class="hud-spin" />
+        <circle cx="200" cy="120" r="46" fill="none" stroke="rgba(139,92,246,0.32)" stroke-width="1.1" stroke-dasharray="3 5" class="hud-spin-rev" />
         <rect x="92" y="98" width="44" height="44" rx="8" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.5" />
         <rect x="264" y="98" width="44" height="44" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="1.5" />
         <path d="M136 108 Q200 84 264 108" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="5 4" class="hud-flow" />
         <line x1="136" y1="120" x2="264" y2="120" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" class="hud-flow" />
         <path d="M136 132 Q200 156 264 132" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-dasharray="5 4" class="hud-flow" />
-        <ellipse cx="200" cy="120" rx="22" ry="34" fill="none" stroke="rgba(52,211,153,0.45)" stroke-width="1.4" stroke-dasharray="4 4" />
+        <ellipse cx="200" cy="120" rx="22" ry="34" fill="none" stroke="rgba(52,211,153,0.5)" stroke-width="1.4" stroke-dasharray="4 4" />
       `;
     } else if (slug.toLowerCase().includes("bms") || slug.includes("vlan") || slug.includes("svi")) {
       // Core Multilayer Switch -> 802.1Q Trunks -> Departmental & CCTV VLANs
