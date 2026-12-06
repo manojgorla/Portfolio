@@ -278,7 +278,9 @@ def parse_pkt_file(path: Path, metadata: dict[str, Any]) -> dict[str, Any]:
             cfg_lines = [ln.text or "" for ln in rc.findall("LINE")]
             for ln in cfg_lines:
                 if ln.startswith("hostname "):
-                    display_name = ln.split(None, 1)[1].strip()
+                    configured_host = ln.split(None, 1)[1].strip()
+                    if configured_host and configured_host.lower() not in {"router", "switch", "multilayer switch", "server"}:
+                        display_name = configured_host
                     break
             summarized = _summarize_ios_config(cfg_lines)
             if summarized:

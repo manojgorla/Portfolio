@@ -78,6 +78,26 @@
       "show spanning-tree"
     ]
   },
+  "VTP_Etherchannel": {
+    "title": "VTP Domain Propagation & LACP / PAgP EtherChannel Lab",
+    "subtitle": "VTPv2 (Server / Client / Transparent) + 3-Link LACP & 8-Link PAgP Port-Channels",
+    "category": "Switching & VLANs",
+    "featured": true,
+    "protocols": ["VTP", "EtherChannel", "LACP / PAgP", "VLAN", "802.1Q Trunk", "Packet Tracer"],
+    "summary": "Built a multi-switch Cisco Packet Tracer campus lab demonstrating VTPv2 VLAN propagation (domain 'manoj', revision 6 across Server, Client, and Transparent switches), dual-protocol link aggregation using LACP (3-link Port-channel3) and PAgP (8-link Port-channel6), and inter-switch trunking.",
+    "highlights": [
+      "Configured VTPv2 domain 'manoj' with password authentication: Switch1 as VTP Server propagating VLAN 5 (mgmt), VLAN 6 (hr), and VLAN 10 (sales) to VTP Clients (Switch0, Switch2, Switch5), while Switch3 and Switch6 operate in VTP Transparent mode.",
+      "Bundled an LACP 802.1Q trunk EtherChannel (Port-channel3) across 3 FastEthernet links between Switch0 (channel-group 3 mode active) and Switch5 (mode passive) connecting endpoints PC0 (192.168.1.1) and PC1 (192.168.1.2).",
+      "Aggregated an 8-link PAgP EtherChannel (Port-channel6) between Switch6 (mode desirable) and Switch0 (mode auto), alongside LLDP-enabled Cisco 1941 routers (Router0 192.168.1.100 ↔ Router1 192.168.2.100) and a secondary VLAN trunking cluster (Switch4, Switch7, Router2)."
+    ],
+    "verification": [
+      "show vtp status",
+      "show etherchannel summary",
+      "show interfaces trunk",
+      "show vlan brief",
+      "show spanning-tree"
+    ]
+  },
   "nat-static-dynamic-pat": {
     "title": "Enterprise NAT Suite: Static NAT, Dynamic NAT & PAT (Overload)",
     "subtitle": "26-Node Multi-Segment Address Translation Lab (Private ↔ Public IPv4)",

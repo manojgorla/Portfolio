@@ -1680,6 +1680,750 @@ window.PORTFOLIO_LABS = [
     ]
   },
   {
+    "slug": "VTP_Etherchannel",
+    "fileName": "VTP_Etherchannel.pkt",
+    "gns3Name": "VTP Etherchannel",
+    "title": "VTP Domain Propagation & LACP / PAgP EtherChannel Lab",
+    "subtitle": "VTPv2 (Server / Client / Transparent) + 3-Link LACP & 8-Link PAgP Port-Channels",
+    "category": "Switching & VLANs",
+    "featured": true,
+    "protocols": [
+      "VTP",
+      "EtherChannel",
+      "LACP / PAgP",
+      "VLAN",
+      "802.1Q Trunk",
+      "Packet Tracer"
+    ],
+    "summary": "Built a multi-switch Cisco Packet Tracer campus lab demonstrating VTPv2 VLAN propagation (domain 'manoj', revision 6 across Server, Client, and Transparent switches), dual-protocol link aggregation using LACP (3-link Port-channel3) and PAgP (8-link Port-channel6), and inter-switch trunking.",
+    "highlights": [
+      "Configured VTPv2 domain 'manoj' with password authentication: Switch1 as VTP Server propagating VLAN 5 (mgmt), VLAN 6 (hr), and VLAN 10 (sales) to VTP Clients (Switch0, Switch2, Switch5), while Switch3 and Switch6 operate in VTP Transparent mode.",
+      "Bundled an LACP 802.1Q trunk EtherChannel (Port-channel3) across 3 FastEthernet links between Switch0 (channel-group 3 mode active) and Switch5 (mode passive) connecting endpoints PC0 (192.168.1.1) and PC1 (192.168.1.2).",
+      "Aggregated an 8-link PAgP EtherChannel (Port-channel6) between Switch6 (mode desirable) and Switch0 (mode auto), alongside LLDP-enabled Cisco 1941 routers (Router0 192.168.1.100 \u2194 Router1 192.168.2.100) and a secondary VLAN trunking cluster (Switch4, Switch7, Router2)."
+    ],
+    "verification": [
+      "show vtp status",
+      "show etherchannel summary",
+      "show interfaces trunk",
+      "show vlan brief",
+      "show spanning-tree"
+    ],
+    "stats": {
+      "totalNodes": 17,
+      "routers": 3,
+      "switches": 8,
+      "pcs": 6,
+      "links": 23
+    },
+    "viewBox": {
+      "x": 348.0,
+      "y": -4.0,
+      "width": 2634.5,
+      "height": 616.0
+    },
+    "nodes": [
+      {
+        "id": "save-ref-id:15243394637458166397",
+        "name": "Switch0",
+        "role": "switch",
+        "nodeType": "ethernet_switch",
+        "platform": "Cisco Switch",
+        "x": 871.0,
+        "y": 278.0,
+        "cx": 907.0,
+        "cy": 294.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:16383581664850096652",
+        "name": "Switch1",
+        "role": "switch",
+        "nodeType": "ethernet_switch",
+        "platform": "Cisco Switch",
+        "x": 722.0,
+        "y": 138.0,
+        "cx": 758.0,
+        "cy": 154.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:1784262858848050634",
+        "name": "Switch2",
+        "role": "switch",
+        "nodeType": "ethernet_switch",
+        "platform": "Cisco Switch",
+        "x": 499.0,
+        "y": 145.0,
+        "cx": 535.0,
+        "cy": 161.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:16281852880314797800",
+        "name": "Switch3",
+        "role": "switch",
+        "nodeType": "ethernet_switch",
+        "platform": "Cisco Switch",
+        "x": 1025.0,
+        "y": 132.0,
+        "cx": 1061.0,
+        "cy": 148.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:8613593095530986104",
+        "name": "Switch5",
+        "role": "switch",
+        "nodeType": "ethernet_switch",
+        "platform": "Cisco Switch",
+        "x": 1191.0,
+        "y": 277.0,
+        "cx": 1227.0,
+        "cy": 293.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:3941994086762788722",
+        "name": "PC0",
+        "role": "pc",
+        "nodeType": "pc_pt",
+        "platform": "PC-PT",
+        "x": 805.5,
+        "y": 465.0,
+        "cx": 838.0,
+        "cy": 494.5,
+        "width": 65.0,
+        "height": 59.0
+      },
+      {
+        "id": "save-ref-id:5383193652101897603",
+        "name": "PC1",
+        "role": "pc",
+        "nodeType": "pc_pt",
+        "platform": "PC-PT",
+        "x": 1190.5,
+        "y": 473.0,
+        "cx": 1223.0,
+        "cy": 502.5,
+        "width": 65.0,
+        "height": 59.0
+      },
+      {
+        "id": "save-ref-id:3348091715541996135",
+        "name": "Router0",
+        "role": "router",
+        "nodeType": "pt_router",
+        "platform": "Router",
+        "x": 1571.5,
+        "y": 142.0,
+        "cx": 1604.5,
+        "cy": 164.5,
+        "width": 66.0,
+        "height": 45.0
+      },
+      {
+        "id": "save-ref-id:5927698723708025164",
+        "name": "Router1",
+        "role": "router",
+        "nodeType": "pt_router",
+        "platform": "Router",
+        "x": 1873.5,
+        "y": 144.0,
+        "cx": 1906.5,
+        "cy": 166.5,
+        "width": 66.0,
+        "height": 45.0
+      },
+      {
+        "id": "save-ref-id:14096998896487805832",
+        "name": "Switch6",
+        "role": "switch",
+        "nodeType": "ethernet_switch",
+        "platform": "Cisco Switch",
+        "x": 520.0,
+        "y": 280.0,
+        "cx": 556.0,
+        "cy": 296.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:11931552870741167582",
+        "name": "Switch4",
+        "role": "switch",
+        "nodeType": "ethernet_switch",
+        "platform": "Cisco Switch",
+        "x": 2487.0,
+        "y": 225.0,
+        "cx": 2523.0,
+        "cy": 241.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:3485274867136125343",
+        "name": "Switch7",
+        "role": "switch",
+        "nodeType": "ethernet_switch",
+        "platform": "Cisco Switch",
+        "x": 2764.0,
+        "y": 228.0,
+        "cx": 2800.0,
+        "cy": 244.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:2126714270066740323",
+        "name": "PC2",
+        "role": "pc",
+        "nodeType": "pc_pt",
+        "platform": "PC-PT",
+        "x": 2419.5,
+        "y": 402.0,
+        "cx": 2452.0,
+        "cy": 431.5,
+        "width": 65.0,
+        "height": 59.0
+      },
+      {
+        "id": "save-ref-id:2902723388673954467",
+        "name": "PC3",
+        "role": "pc",
+        "nodeType": "pc_pt",
+        "platform": "PC-PT",
+        "x": 2543.5,
+        "y": 399.0,
+        "cx": 2576.0,
+        "cy": 428.5,
+        "width": 65.0,
+        "height": 59.0
+      },
+      {
+        "id": "save-ref-id:14959466059328367450",
+        "name": "PC4",
+        "role": "pc",
+        "nodeType": "pc_pt",
+        "platform": "PC-PT",
+        "x": 2731.5,
+        "y": 398.0,
+        "cx": 2764.0,
+        "cy": 427.5,
+        "width": 65.0,
+        "height": 59.0
+      },
+      {
+        "id": "save-ref-id:15846592701675341738",
+        "name": "PC5",
+        "role": "pc",
+        "nodeType": "pc_pt",
+        "platform": "PC-PT",
+        "x": 2852.5,
+        "y": 394.0,
+        "cx": 2885.0,
+        "cy": 423.5,
+        "width": 65.0,
+        "height": 59.0
+      },
+      {
+        "id": "save-ref-id:1556683436642941484",
+        "name": "Router2",
+        "role": "router",
+        "nodeType": "pt_router",
+        "platform": "Router",
+        "x": 2771.5,
+        "y": 61.0,
+        "cx": 2804.5,
+        "cy": 83.5,
+        "width": 66.0,
+        "height": 45.0
+      }
+    ],
+    "links": [
+      {
+        "id": "pkt-link-1",
+        "source": "Switch2",
+        "sourceId": "save-ref-id:1784262858848050634",
+        "sourcePort": "Fa0/1",
+        "target": "Switch1",
+        "targetId": "save-ref-id:16383581664850096652",
+        "targetPort": "Fa0/1"
+      },
+      {
+        "id": "pkt-link-2",
+        "source": "Switch1",
+        "sourceId": "save-ref-id:16383581664850096652",
+        "sourcePort": "Fa0/2",
+        "target": "Switch0",
+        "targetId": "save-ref-id:15243394637458166397",
+        "targetPort": "Fa0/1"
+      },
+      {
+        "id": "pkt-link-3",
+        "source": "Switch3",
+        "sourceId": "save-ref-id:16281852880314797800",
+        "sourcePort": "Fa0/1",
+        "target": "Switch1",
+        "targetId": "save-ref-id:16383581664850096652",
+        "targetPort": "Fa0/3"
+      },
+      {
+        "id": "pkt-link-4",
+        "source": "Switch0",
+        "sourceId": "save-ref-id:15243394637458166397",
+        "sourcePort": "Fa0/2",
+        "target": "Switch5",
+        "targetId": "save-ref-id:8613593095530986104",
+        "targetPort": "Fa0/1"
+      },
+      {
+        "id": "pkt-link-5",
+        "source": "Switch0",
+        "sourceId": "save-ref-id:15243394637458166397",
+        "sourcePort": "Fa0/3",
+        "target": "Switch5",
+        "targetId": "save-ref-id:8613593095530986104",
+        "targetPort": "Fa0/2"
+      },
+      {
+        "id": "pkt-link-6",
+        "source": "Switch0",
+        "sourceId": "save-ref-id:15243394637458166397",
+        "sourcePort": "Fa0/4",
+        "target": "Switch5",
+        "targetId": "save-ref-id:8613593095530986104",
+        "targetPort": "Fa0/3"
+      },
+      {
+        "id": "pkt-link-7",
+        "source": "PC0",
+        "sourceId": "save-ref-id:3941994086762788722",
+        "sourcePort": "Fa0",
+        "target": "Switch0",
+        "targetId": "save-ref-id:15243394637458166397",
+        "targetPort": "Fa0/5"
+      },
+      {
+        "id": "pkt-link-8",
+        "source": "Switch5",
+        "sourceId": "save-ref-id:8613593095530986104",
+        "sourcePort": "Fa0/4",
+        "target": "PC1",
+        "targetId": "save-ref-id:5383193652101897603",
+        "targetPort": "Fa0"
+      },
+      {
+        "id": "pkt-link-9",
+        "source": "Router0",
+        "sourceId": "save-ref-id:3348091715541996135",
+        "sourcePort": "Gig0/0",
+        "target": "Router1",
+        "targetId": "save-ref-id:5927698723708025164",
+        "targetPort": "Gig0/0"
+      },
+      {
+        "id": "pkt-link-10",
+        "source": "Switch6",
+        "sourceId": "save-ref-id:14096998896487805832",
+        "sourcePort": "Fa0/1",
+        "target": "Switch0",
+        "targetId": "save-ref-id:15243394637458166397",
+        "targetPort": "Fa0/6"
+      },
+      {
+        "id": "pkt-link-11",
+        "source": "Switch6",
+        "sourceId": "save-ref-id:14096998896487805832",
+        "sourcePort": "Fa0/2",
+        "target": "Switch0",
+        "targetId": "save-ref-id:15243394637458166397",
+        "targetPort": "Fa0/7"
+      },
+      {
+        "id": "pkt-link-12",
+        "source": "Switch6",
+        "sourceId": "save-ref-id:14096998896487805832",
+        "sourcePort": "Fa0/3",
+        "target": "Switch0",
+        "targetId": "save-ref-id:15243394637458166397",
+        "targetPort": "Fa0/8"
+      },
+      {
+        "id": "pkt-link-13",
+        "source": "Switch6",
+        "sourceId": "save-ref-id:14096998896487805832",
+        "sourcePort": "Fa0/4",
+        "target": "Switch0",
+        "targetId": "save-ref-id:15243394637458166397",
+        "targetPort": "Fa0/9"
+      },
+      {
+        "id": "pkt-link-14",
+        "source": "Switch6",
+        "sourceId": "save-ref-id:14096998896487805832",
+        "sourcePort": "Fa0/5",
+        "target": "Switch0",
+        "targetId": "save-ref-id:15243394637458166397",
+        "targetPort": "Fa0/10"
+      },
+      {
+        "id": "pkt-link-15",
+        "source": "Switch6",
+        "sourceId": "save-ref-id:14096998896487805832",
+        "sourcePort": "Fa0/6",
+        "target": "Switch0",
+        "targetId": "save-ref-id:15243394637458166397",
+        "targetPort": "Fa0/11"
+      },
+      {
+        "id": "pkt-link-16",
+        "source": "Switch6",
+        "sourceId": "save-ref-id:14096998896487805832",
+        "sourcePort": "Fa0/7",
+        "target": "Switch0",
+        "targetId": "save-ref-id:15243394637458166397",
+        "targetPort": "Fa0/12"
+      },
+      {
+        "id": "pkt-link-17",
+        "source": "Switch6",
+        "sourceId": "save-ref-id:14096998896487805832",
+        "sourcePort": "Fa0/8",
+        "target": "Switch0",
+        "targetId": "save-ref-id:15243394637458166397",
+        "targetPort": "Fa0/13"
+      },
+      {
+        "id": "pkt-link-18",
+        "source": "Switch4",
+        "sourceId": "save-ref-id:11931552870741167582",
+        "sourcePort": "Fa0/1",
+        "target": "Switch7",
+        "targetId": "save-ref-id:3485274867136125343",
+        "targetPort": "Fa0/1"
+      },
+      {
+        "id": "pkt-link-19",
+        "source": "PC2",
+        "sourceId": "save-ref-id:2126714270066740323",
+        "sourcePort": "Fa0",
+        "target": "Switch4",
+        "targetId": "save-ref-id:11931552870741167582",
+        "targetPort": "Fa0/2"
+      },
+      {
+        "id": "pkt-link-20",
+        "source": "PC3",
+        "sourceId": "save-ref-id:2902723388673954467",
+        "sourcePort": "Fa0",
+        "target": "Switch4",
+        "targetId": "save-ref-id:11931552870741167582",
+        "targetPort": "Fa0/3"
+      },
+      {
+        "id": "pkt-link-21",
+        "source": "PC4",
+        "sourceId": "save-ref-id:14959466059328367450",
+        "sourcePort": "Fa0",
+        "target": "Switch7",
+        "targetId": "save-ref-id:3485274867136125343",
+        "targetPort": "Fa0/2"
+      },
+      {
+        "id": "pkt-link-22",
+        "source": "Switch7",
+        "sourceId": "save-ref-id:3485274867136125343",
+        "sourcePort": "Fa0/3",
+        "target": "PC5",
+        "targetId": "save-ref-id:15846592701675341738",
+        "targetPort": "Fa0"
+      },
+      {
+        "id": "pkt-link-23",
+        "source": "Router2",
+        "sourceId": "save-ref-id:1556683436642941484",
+        "sourcePort": "Gig0/0",
+        "target": "Switch7",
+        "targetId": "save-ref-id:3485274867136125343",
+        "targetPort": "Fa0/4"
+      }
+    ],
+    "zones": [],
+    "labels": [
+      {
+        "kind": "label",
+        "x": 2696.0,
+        "y": 183.0,
+        "z": 40005,
+        "width": 37.3,
+        "height": 22,
+        "lines": [
+          "150"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 2523.0,
+        "y": 298.0,
+        "z": 40006,
+        "width": 37.3,
+        "height": 22,
+        "lines": [
+          "300"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 2812.0,
+        "y": 302.0,
+        "z": 40007,
+        "width": 37.3,
+        "height": 22,
+        "lines": [
+          "300"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 2382.0,
+        "y": 289.0,
+        "z": 40002,
+        "width": 37.3,
+        "height": 22,
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 2541.0,
+        "y": 176.0,
+        "z": 40004,
+        "width": 37.3,
+        "height": 22,
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 2725.0,
+        "y": 307.0,
+        "z": 40003,
+        "width": 37.3,
+        "height": 22,
+        "lines": [
+          "150"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 1073.0,
+        "y": 117.0,
+        "z": 40005,
+        "width": 94.1,
+        "height": 22,
+        "lines": [
+          "TRANSPARENT"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 767.0,
+        "y": 332.0,
+        "z": 40011,
+        "width": 44.4,
+        "height": 22,
+        "lines": [
+          "AUTO"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 625.0,
+        "y": 338.0,
+        "z": 40016,
+        "width": 44.4,
+        "height": 22,
+        "lines": [
+          "PAGP"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 997.0,
+        "y": 337.0,
+        "z": 40017,
+        "width": 44.4,
+        "height": 22,
+        "lines": [
+          "LACP"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 455.0,
+        "y": 330.0,
+        "z": 40010,
+        "width": 79.9,
+        "height": 22,
+        "lines": [
+          "DESIRABLE"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 786.0,
+        "y": 526.0,
+        "z": 40003,
+        "width": 94.1,
+        "height": 22,
+        "lines": [
+          "192.168.1.1"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 1237.0,
+        "y": 261.0,
+        "z": 40006,
+        "width": 58.6,
+        "height": 22,
+        "lines": [
+          "CLIENT"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 1109.0,
+        "y": 215.0,
+        "z": 40014,
+        "width": 65.7,
+        "height": 22,
+        "lines": [
+          "PASSIVE"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 795.0,
+        "y": 260.0,
+        "z": 40002,
+        "width": 58.6,
+        "height": 22,
+        "lines": [
+          "CLIENT"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 1163.0,
+        "y": 528.0,
+        "z": 40004,
+        "width": 94.1,
+        "height": 22,
+        "lines": [
+          "192.168.1.2"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 677.0,
+        "y": 96.0,
+        "z": 40000,
+        "width": 58.6,
+        "height": 22,
+        "lines": [
+          "SERVER"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 383.0,
+        "y": 266.0,
+        "z": 40018,
+        "width": 94.1,
+        "height": 22,
+        "lines": [
+          "TRANSPARENT"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 403.0,
+        "y": 139.0,
+        "z": 40001,
+        "width": 58.6,
+        "height": 22,
+        "lines": [
+          "CLIENT"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 911.0,
+        "y": 223.0,
+        "z": 40013,
+        "width": 58.6,
+        "height": 22,
+        "lines": [
+          "ACTIVE"
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "label": "Switch0 (Running Config)",
+        "text": "hostname Switch\n!\nspanning-tree mode pvst\nspanning-tree extend system-id\n!\ninterface Port-channel3\n switchport mode trunk\n!\ninterface FastEthernet0/2\n switchport mode trunk\n channel-group 3 mode active\n!\ninterface FastEthernet0/3\n switchport mode trunk\n channel-group 3 mode active\n!\ninterface FastEthernet0/4\n switchport mode trunk\n channel-group 3 mode active\n!\ninterface FastEthernet0/6\n channel-group 6 mode auto\n!\ninterface FastEthernet0/7\n channel-group 6 mode auto\n!\ninterface FastEthernet0/8\n channel-group 6 mode auto\n!\ninterface FastEthernet0/9\n channel-group 6 mode auto\n!\ninterface FastEthernet0/10\n channel-group 6 mode auto\n!\ninterface FastEthernet0/11\n channel-group 6 mode auto\n!\ninterface FastEthernet0/12\n channel-group 6 mode auto\n!\ninterface FastEthernet0/13\n channel-group 6 mode auto\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "Switch1 (Running Config)",
+        "text": "hostname Switch\n!\nspanning-tree mode pvst\nspanning-tree extend system-id\n!\ninterface FastEthernet0/1\n switchport mode trunk\n!\ninterface FastEthernet0/2\n switchport mode trunk\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "Switch2 (Running Config)",
+        "text": "hostname Switch\n!\nspanning-tree mode pvst\nspanning-tree extend system-id\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "Switch3 (Running Config)",
+        "text": "hostname Switch\n!\nvtp mode transparent\n!\nspanning-tree mode pvst\nspanning-tree extend system-id\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "Switch5 (Running Config)",
+        "text": "hostname Switch\n!\nspanning-tree mode pvst\nspanning-tree extend system-id\n!\ninterface Port-channel3\n switchport mode trunk\n!\ninterface FastEthernet0/1\n switchport mode trunk\n channel-group 3 mode passive\n!\ninterface FastEthernet0/2\n switchport mode trunk\n channel-group 3 mode passive\n!\ninterface FastEthernet0/3\n switchport mode trunk\n channel-group 3 mode passive\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "Router0 (Running Config)",
+        "text": "hostname Router\n!\nlicense udi pid CISCO1941/K9 sn FTX1524D76H-\n!\nlldp run\n!\nspanning-tree mode pvst\n!\ninterface GigabitEthernet0/0\n ip address 192.168.1.100 255.255.255.0\n duplex auto\n speed auto\n!\ninterface GigabitEthernet0/1\n no ip address\n duplex auto\n speed auto\n shutdown\n!\ninterface GigabitEthernet0/0/0\n no ip address\n shutdown\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "Router1 (Running Config)",
+        "text": "hostname Router\n!\nlicense udi pid CISCO1941/K9 sn FTX15249RYH-\n!\nlldp run\n!\nspanning-tree mode pvst\n!\ninterface GigabitEthernet0/0\n ip address 192.168.2.100 255.255.255.0\n duplex auto\n speed auto\n!\ninterface GigabitEthernet0/1\n no ip address\n duplex auto\n speed auto\n shutdown\n!\ninterface GigabitEthernet0/0/0\n no ip address\n shutdown\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "Switch6 (Running Config)",
+        "text": "hostname Switch\n!\nvtp mode transparent\n!\nspanning-tree mode pvst\nspanning-tree extend system-id\n!\ninterface FastEthernet0/1\n channel-group 6 mode desirable\n!\ninterface FastEthernet0/2\n channel-group 6 mode desirable\n!\ninterface FastEthernet0/3\n channel-group 6 mode desirable\n!\ninterface FastEthernet0/4\n channel-group 6 mode desirable\n!\ninterface FastEthernet0/5\n channel-group 6 mode desirable\n!\ninterface FastEthernet0/6\n channel-group 6 mode desirable\n!\ninterface FastEthernet0/7\n channel-group 6 mode desirable\n!\ninterface FastEthernet0/8\n channel-group 6 mode desirable\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "Switch4 (Running Config)",
+        "text": "hostname Switch\n!\nspanning-tree mode pvst\nspanning-tree extend system-id\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "Switch7 (Running Config)",
+        "text": "hostname Switch\n!\nspanning-tree mode pvst\nspanning-tree extend system-id\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "Router2 (Running Config)",
+        "text": "hostname Router\n!\nip cef\nno ipv6 cef\n!\nlicense udi pid CISCO1941/K9 sn FTX15240WV5-\n!\nspanning-tree mode pvst\n!\ninterface GigabitEthernet0/0\n no ip address\n duplex auto\n speed auto\n shutdown\n!\ninterface GigabitEthernet0/1\n no ip address\n duplex auto\n speed auto\n shutdown\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      }
+    ]
+  },
+  {
     "slug": "nat-static-dynamic-pat",
     "fileName": "nat-static-dynamic-pat.gns3",
     "gns3Name": "NAT  (STATIC,DYNAMIC,PAT)",

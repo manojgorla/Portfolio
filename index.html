@@ -281,7 +281,7 @@
           <p class="section-kicker" data-scramble="true">NODE 03 // 10.20 GNS3 LABS</p>
           <h2>Deployed <span class="heading-accent">Topologies</span></h2>
           <p class="section-desc">
-            Parsed directly from my <code>.gns3</code> project files. Highlighting featured labs below &mdash; tap <strong>Inspect</strong> on any topology to view interfaces &amp; IOS configs.
+            Parsed directly from my <code>.gns3</code> and <code>.pkt</code> project files. Highlighting featured labs below &mdash; tap <strong>Inspect</strong> on any topology to view interfaces &amp; IOS configs.
           </p>
         </div>
 
@@ -306,7 +306,7 @@
 
       <div class="labs-actions" id="labs-actions">
         <button type="button" id="toggle-labs-btn" class="btn btn-outline" aria-expanded="false" aria-controls="labs-drawer">
-          More Topologies (+7)
+          More Topologies (+8)
         </button>
         <a href="https://github.com/manojgorla/Portfolio/tree/main/labs" target="_blank" rel="noopener noreferrer" class="btn btn-outline labs-github-btn">
           All labs on GitHub <span aria-hidden="true">&#8594;</span>
@@ -342,14 +342,14 @@
             <span class="terminal-title">parse_gns3.py &mdash; CLI Output</span>
           </div>
           <pre><code>$ python scripts/parse_gns3.py
-Generated 11 labs -&gt; labs.json and labs.js
+Generated 12 labs -&gt; labs.json and labs.js
   - ospf-stub-bgp-dhcp: 16 nodes (8R/2S/6PC), 15 links
   - sbi-kotak-eigrp-bgp-acl: 14 nodes (8R/2S/4PC), 15 links
   - ipsec-site-to-site-vpn: 4 nodes (2R/0S/2PC), 3 links, 2 CLI notes
   - Real_time_BMS_project: 10 nodes (0R/5S/5PC), 9 links, 5 CLI notes
+  - VTP_Etherchannel: 17 nodes (3R/8S/6PC), 23 links, 11 CLI notes
   - nat-static-dynamic-pat: 26 nodes (5R/8S/13PC), 22 links, 2 CLI notes
-  - eigrp-hsrp-vrrp-ha: 6 nodes (3R/1S/2PC), 6 links
-  - ... (11 labs total: 95 virtual devices, 85 links)</code></pre>
+  - ... (12 labs total: 112 virtual devices, 108 links)</code></pre>
         </div>
       </div>
     </section>
@@ -394,7 +394,7 @@ Generated 11 labs -&gt; labs.json and labs.js
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>&copy; 2026 Manoj Kumar Gorla &middot; AS-MG</span>
-      <span>11 Network Topologies &middot; Python + SVG Engine</span>
+      <span>12 Network Topologies &middot; Python + SVG Engine</span>
     </div>
   </footer>
 
@@ -498,7 +498,7 @@ Generated 11 labs -&gt; labs.json and labs.js
         <div class="resume-section">
           <h3>Key Projects &amp; Network Labs</h3>
           <ul>
-            <li><strong>GNS3 &amp; Packet Tracer Enterprise Network Labs (11 Topologies):</strong> Multi-area OSPF (Stub / Totally Stubby), eBGP &amp; iBGP peering, EIGRP, 9-VLAN Catalyst 3650 BMS SVI Inter-VLAN routing, HSRP/VRRP high availability, Static/Dynamic NAT &amp; PAT, DHCP, and Wireshark packet analysis.</li>
+            <li><strong>GNS3 &amp; Packet Tracer Enterprise Network Labs (12 Topologies):</strong> Multi-area OSPF (Stub / Totally Stubby), eBGP &amp; iBGP peering, EIGRP, 9-VLAN Catalyst 3650 BMS SVI Inter-VLAN routing, VTPv2 &amp; LACP/PAgP EtherChannel, HSRP/VRRP high availability, Static/Dynamic NAT &amp; PAT, DHCP, and Wireshark packet analysis.</li>
             <li><strong>Multi-Branch Connectivity &amp; Security using IPsec VPN:</strong> Site-to-Site IKEv1/ISAKMP &amp; ESP IPsec tunnels, extended ACLs, and inter-bank isolation (SBI &amp; Kotak topology).</li>
             <li><strong>Python Topology Parser:</strong> Automated JSON/SVG parser converting <code>.gns3</code> and <code>.pkt</code> files into live interactive diagrams.</li>
           </ul>

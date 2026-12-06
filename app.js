@@ -405,42 +405,90 @@
       })
       .join("\n");
 
+    const pairGroups = new Map();
+    (lab.links || []).forEach((link) => {
+      const key = [link.sourceId, link.targetId].sort().join("::");
+      if (!pairGroups.has(key)) pairGroups.set(key, []);
+      pairGroups.get(key).push(link);
+    });
+
+    const renderedBundles = new Set();
     const linksMarkup = (lab.links || [])
       .map((link) => {
         const a = nodeMap.get(link.sourceId);
         const b = nodeMap.get(link.targetId);
         if (!a || !b) return "";
 
+        const key = [link.sourceId, link.targetId].sort().join("::");
+        const group = pairGroups.get(key) || [link];
+        const count = group.length;
+        const idxInGroup = group.indexOf(link);
+
         const isHighlighted =
           interactive && selectedNodeId && (link.sourceId === selectedNodeId || link.targetId === selectedNodeId);
         const isDimmed = interactive && selectedNodeId && !isHighlighted;
-
-        const dx = b.cx - a.cx;
-        const dy = b.cy - a.cy;
-        const p1x = a.cx + dx * 0.27;
-        const p1y = a.cy + dy * 0.27;
-        const p2x = b.cx - dx * 0.27;
-        const p2y = b.cy - dy * 0.27;
-
-        const p1w = link.sourcePort ? Math.max(32, link.sourcePort.length * 6.1 + 10) : 32;
-        const p2w = link.targetPort ? Math.max(32, link.targetPort.length * 6.1 + 10) : 32;
         const isTrunk = a.nodeType === "multilayer_switch" && b.nodeType === "multilayer_switch";
+        const isBundle = count > 1;
 
-        const portLabels = interactive
-          ? `
-            ${link.sourcePort ? `<g pointer-events="none"><rect x="${p1x - p1w / 2}" y="${p1y - 9}" width="${p1w}" height="16" rx="4" fill="#060914" stroke="rgba(34,211,238,0.45)" stroke-width="1"/><text x="${p1x}" y="${p1y + 2}" text-anchor="middle" fill="#a5f3fc" font-size="9" font-family="Consolas, monospace">${escapeHtml(link.sourcePort)}</text></g>` : ""}
-            ${link.targetPort ? `<g pointer-events="none"><rect x="${p2x - p2w / 2}" y="${p2y - 9}" width="${p2w}" height="16" rx="4" fill="#060914" stroke="rgba(34,211,238,0.45)" stroke-width="1"/><text x="${p2x}" y="${p2y + 2}" text-anchor="middle" fill="#a5f3fc" font-size="9" font-family="Consolas, monospace">${escapeHtml(link.targetPort)}</text></g>` : ""}
-          `
-          : "";
+        if (count === 1) {
+          const dx = b.cx - a.cx;
+          const dy = b.cy - a.cy;
+          const p1x = a.cx + dx * 0.27;
+          const p1y = a.cy + dy * 0.27;
+          const p2x = b.cx - dx * 0.27;
+          const p2y = b.cy - dy * 0.27;
+
+          const p1w = link.sourcePort ? Math.max(32, link.sourcePort.length * 6.1 + 10) : 32;
+          const p2w = link.targetPort ? Math.max(32, link.targetPort.length * 6.1 + 10) : 32;
+
+          const portLabels = interactive
+            ? `
+              ${link.sourcePort ? `<g pointer-events="none"><rect x="${p1x - p1w / 2}" y="${p1y - 9}" width="${p1w}" height="16" rx="4" fill="#060914" stroke="rgba(34,211,238,0.45)" stroke-width="1"/><text x="${p1x}" y="${p1y + 2}" text-anchor="middle" fill="#a5f3fc" font-size="9" font-family="Consolas, monospace">${escapeHtml(link.sourcePort)}</text></g>` : ""}
+              ${link.targetPort ? `<g pointer-events="none"><rect x="${p2x - p2w / 2}" y="${p2y - 9}" width="${p2w}" height="16" rx="4" fill="#060914" stroke="rgba(34,211,238,0.45)" stroke-width="1"/><text x="${p2x}" y="${p2y + 2}" text-anchor="middle" fill="#a5f3fc" font-size="9" font-family="Consolas, monospace">${escapeHtml(link.targetPort)}</text></g>` : ""}
+            `
+            : "";
+
+          return `
+            <line
+              class="topo-link ${isHighlighted ? "highlighted" : ""} ${isDimmed ? "dimmed" : ""}"
+              x1="${a.cx}" y1="${a.cy}" x2="${b.cx}" y2="${b.cy}"
+              stroke="${isTrunk ? "#38bdf8" : "#64748b"}" stroke-width="2.2" stroke-linecap="round"
+              ${isTrunk ? 'stroke-dasharray="6 4"' : ""}
+            />
+            ${portLabels}
+          `;
+        }
+
+        // Parallel links (e.g. EtherChannel bundles): fan out with symmetric quadratic curves
+        const canonA = a.id <= b.id ? a : b;
+        const canonB = a.id <= b.id ? b : a;
+        const cdx = canonB.cx - canonA.cx;
+        const cdy = canonB.cy - canonA.cy;
+        const dist = Math.hypot(cdx, cdy) || 1;
+        const nx = -cdy / dist;
+        const ny = cdx / dist;
+        const step = count > 4 ? 11 : 16;
+        const offset = (idxInGroup - (count - 1) / 2) * step;
+        const midX = (a.cx + b.cx) / 2;
+        const midY = (a.cy + b.cy) / 2;
+        const ctrlX = midX + nx * offset * 2;
+        const ctrlY = midY + ny * offset * 2;
+
+        let bundleLabel = "";
+        if (interactive && !renderedBundles.has(key)) {
+          renderedBundles.add(key);
+          const tag = `${count}x EtherChannel`;
+          const tagW = tag.length * 6.2 + 14;
+          bundleLabel = `<g pointer-events="none"><rect x="${midX - tagW / 2}" y="${midY - 9}" width="${tagW}" height="17" rx="5" fill="#060914" stroke="rgba(52,211,153,0.55)" stroke-width="1"/><text x="${midX}" y="${midY + 3}" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="700" font-family="Consolas, monospace">${escapeHtml(tag)}</text></g>`;
+        }
 
         return `
-          <line
+          <path
             class="topo-link ${isHighlighted ? "highlighted" : ""} ${isDimmed ? "dimmed" : ""}"
-            x1="${a.cx}" y1="${a.cy}" x2="${b.cx}" y2="${b.cy}"
-            stroke="${isTrunk ? "#38bdf8" : "#64748b"}" stroke-width="2.2" stroke-linecap="round"
-            ${isTrunk ? 'stroke-dasharray="6 4"' : ""}
+            d="M ${a.cx} ${a.cy} Q ${ctrlX} ${ctrlY} ${b.cx} ${b.cy}"
+            fill="none" stroke="${isTrunk || isBundle ? "#38bdf8" : "#64748b"}" stroke-width="2" stroke-linecap="round"
           />
-          ${portLabels}
+          ${bundleLabel}
         `;
       })
       .join("\n");
@@ -529,6 +577,16 @@
         <circle cx="140" cy="120" r="8" fill="#22d3ee" fill-opacity="0.55" />
         <circle cx="260" cy="120" r="8" fill="#a855f7" fill-opacity="0.55" />
       `;
+    } else if (slug.toLowerCase().includes("vtp") || slug.toLowerCase().includes("etherchannel")) {
+      // VTP Domain Sync + Multi-Link LACP / PAgP EtherChannel Bundle
+      motif = `
+        <rect x="92" y="98" width="44" height="44" rx="8" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.5" />
+        <rect x="264" y="98" width="44" height="44" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="1.5" />
+        <path d="M136 108 Q200 84 264 108" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="5 4" class="hud-flow" />
+        <line x1="136" y1="120" x2="264" y2="120" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" class="hud-flow" />
+        <path d="M136 132 Q200 156 264 132" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-dasharray="5 4" class="hud-flow" />
+        <ellipse cx="200" cy="120" rx="22" ry="34" fill="none" stroke="rgba(52,211,153,0.45)" stroke-width="1.4" stroke-dasharray="4 4" />
+      `;
     } else if (slug.toLowerCase().includes("bms") || slug.includes("vlan") || slug.includes("svi")) {
       // Core Multilayer Switch -> 802.1Q Trunks -> Departmental & CCTV VLANs
       motif = `
@@ -588,7 +646,7 @@
       labsDrawerTitle.textContent = `More Topologies (${list.length})`;
     }
     if (labsDrawerKicker) {
-      const scope = activeFilter === "all" ? "GNS3" : activeFilter.toUpperCase();
+      const scope = activeFilter === "all" ? "NETWORK" : activeFilter.toUpperCase();
       labsDrawerKicker.textContent = `REMAINING ${scope} LABS`;
     }
 
