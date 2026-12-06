@@ -1249,6 +1249,437 @@
     ]
   },
   {
+    "slug": "Real_time_BMS_project",
+    "fileName": "Real_time_BMS_project.pkt",
+    "gns3Name": "Real time BMS project",
+    "title": "Real-Time BMS Campus Network: Multi-VLAN & SVI Routing",
+    "subtitle": "Cisco 3650-24PS Core-to-Branch Switching \u00b7 9 VLANs (Departments, CCTV & Server) + L3 SVIs",
+    "category": "Switching & VLANs",
+    "featured": true,
+    "protocols": [
+      "VLAN",
+      "SVI / Inter-VLAN",
+      "802.1Q Trunk",
+      "PVST+",
+      "Packet Tracer"
+    ],
+    "summary": "Designed a Building Management System (BMS) campus network in Cisco Packet Tracer using five Catalyst 3650-24PS multilayer switches\u2014connecting MAIN_SWITCH to four branch switches (BRANCH_1\u2013BRANCH_4) via 802.1Q trunks with Layer 3 SVI routing across departmental LANs, CCTV subnets, and SERVER VLAN 100.",
+    "highlights": [
+      "Configured MAIN_SWITCH with `ip routing`, PVST+, and 9 Switched Virtual Interfaces (SVIs): VLAN 3 SALES (192.168.3.100), VLAN 4 CCTV_1 (192.168.4.100), VLAN 5 HR (192.168.5.100), VLAN 6 CCTV_2 (192.168.6.100), VLAN 7 MANOJ (192.168.7.100), VLAN 8 CCTV_3 (192.168.8.100), VLAN 9 KUMAR (192.168.9.100), VLAN 10 CCTV_4 (192.168.10.100), and VLAN 100 SERVER (192.168.100.100).",
+      "Segmented each branch 3650-24PS switch (BRANCH_1\u2013BRANCH_4) with Gig1/0/1 802.1Q trunk uplinks, Gig1/0/2\u201310 assigned to departmental user VLANs, and Gig1/0/11\u201320 dedicated to isolated CCTV surveillance VLANs.",
+      "Connected department endpoints (PC0 192.168.3.1, PC1 192.168.5.1, PC2 192.168.7.1, PC3 192.168.9.1) through core SVIs to the central SERVER host PC4 (192.168.100.1) on MAIN_SWITCH Gig1/0/5."
+    ],
+    "verification": [
+      "show vlan brief",
+      "show interfaces trunk",
+      "show ip interface brief",
+      "show ip route",
+      "show spanning-tree"
+    ],
+    "stats": {
+      "totalNodes": 10,
+      "routers": 0,
+      "switches": 5,
+      "pcs": 5,
+      "links": 9
+    },
+    "viewBox": {
+      "x": 11.0,
+      "y": -20.0,
+      "width": 1324.5,
+      "height": 745.0
+    },
+    "nodes": [
+      {
+        "id": "save-ref-id:11327357684303789730",
+        "name": "MAIN_SWITCH",
+        "role": "switch",
+        "nodeType": "multilayer_switch",
+        "platform": "Cisco 3650-24PS",
+        "x": 795.0,
+        "y": 106.0,
+        "cx": 831.0,
+        "cy": 122.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:2832719944842941817",
+        "name": "BRANCH_1",
+        "role": "switch",
+        "nodeType": "multilayer_switch",
+        "platform": "Cisco 3650-24PS",
+        "x": 498.0,
+        "y": 303.0,
+        "cx": 534.0,
+        "cy": 319.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:2295458366396673874",
+        "name": "BRANCH_2",
+        "role": "switch",
+        "nodeType": "multilayer_switch",
+        "platform": "Cisco 3650-24PS",
+        "x": 668.0,
+        "y": 412.0,
+        "cx": 704.0,
+        "cy": 428.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:18019411079550062952",
+        "name": "BRANCH_3",
+        "role": "switch",
+        "nodeType": "multilayer_switch",
+        "platform": "Cisco 3650-24PS",
+        "x": 903.0,
+        "y": 419.0,
+        "cx": 939.0,
+        "cy": 435.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:8240193444026245300",
+        "name": "BRANCH_4",
+        "role": "switch",
+        "nodeType": "multilayer_switch",
+        "platform": "Cisco 3650-24PS",
+        "x": 1088.0,
+        "y": 289.0,
+        "cx": 1124.0,
+        "cy": 305.0,
+        "width": 72.0,
+        "height": 32.0
+      },
+      {
+        "id": "save-ref-id:16661761694395833456",
+        "name": "PC0",
+        "role": "pc",
+        "nodeType": "pc_pt",
+        "platform": "PC-PT",
+        "x": 497.5,
+        "y": 578.0,
+        "cx": 530.0,
+        "cy": 607.5,
+        "width": 65.0,
+        "height": 59.0
+      },
+      {
+        "id": "save-ref-id:2193204819585736865",
+        "name": "PC1",
+        "role": "pc",
+        "nodeType": "pc_pt",
+        "platform": "PC-PT",
+        "x": 659.5,
+        "y": 581.0,
+        "cx": 692.0,
+        "cy": 610.5,
+        "width": 65.0,
+        "height": 59.0
+      },
+      {
+        "id": "save-ref-id:5876699219045530577",
+        "name": "PC2",
+        "role": "pc",
+        "nodeType": "pc_pt",
+        "platform": "PC-PT",
+        "x": 908.5,
+        "y": 586.0,
+        "cx": 941.0,
+        "cy": 615.5,
+        "width": 65.0,
+        "height": 59.0
+      },
+      {
+        "id": "save-ref-id:15622109114023469278",
+        "name": "PC3",
+        "role": "pc",
+        "nodeType": "pc_pt",
+        "platform": "PC-PT",
+        "x": 1097.5,
+        "y": 580.0,
+        "cx": 1130.0,
+        "cy": 609.5,
+        "width": 65.0,
+        "height": 59.0
+      },
+      {
+        "id": "save-ref-id:7206732833446271680",
+        "name": "PC4",
+        "role": "pc",
+        "nodeType": "pc_pt",
+        "platform": "PC-PT",
+        "x": 1205.5,
+        "y": 104.0,
+        "cx": 1238.0,
+        "cy": 133.5,
+        "width": 65.0,
+        "height": 59.0
+      }
+    ],
+    "links": [
+      {
+        "id": "pkt-link-1",
+        "source": "BRANCH_1",
+        "sourceId": "save-ref-id:2832719944842941817",
+        "sourcePort": "Gig1/0/1",
+        "target": "MAIN_SWITCH",
+        "targetId": "save-ref-id:11327357684303789730",
+        "targetPort": "Gig1/0/1"
+      },
+      {
+        "id": "pkt-link-2",
+        "source": "MAIN_SWITCH",
+        "sourceId": "save-ref-id:11327357684303789730",
+        "sourcePort": "Gig1/0/2",
+        "target": "BRANCH_4",
+        "targetId": "save-ref-id:8240193444026245300",
+        "targetPort": "Gig1/0/1"
+      },
+      {
+        "id": "pkt-link-3",
+        "source": "MAIN_SWITCH",
+        "sourceId": "save-ref-id:11327357684303789730",
+        "sourcePort": "Gig1/0/3",
+        "target": "BRANCH_2",
+        "targetId": "save-ref-id:2295458366396673874",
+        "targetPort": "Gig1/0/1"
+      },
+      {
+        "id": "pkt-link-4",
+        "source": "MAIN_SWITCH",
+        "sourceId": "save-ref-id:11327357684303789730",
+        "sourcePort": "Gig1/0/4",
+        "target": "BRANCH_3",
+        "targetId": "save-ref-id:18019411079550062952",
+        "targetPort": "Gig1/0/1"
+      },
+      {
+        "id": "pkt-link-5",
+        "source": "BRANCH_1",
+        "sourceId": "save-ref-id:2832719944842941817",
+        "sourcePort": "Gig1/0/2",
+        "target": "PC0",
+        "targetId": "save-ref-id:16661761694395833456",
+        "targetPort": "Fa0"
+      },
+      {
+        "id": "pkt-link-6",
+        "source": "BRANCH_2",
+        "sourceId": "save-ref-id:2295458366396673874",
+        "sourcePort": "Gig1/0/2",
+        "target": "PC1",
+        "targetId": "save-ref-id:2193204819585736865",
+        "targetPort": "Fa0"
+      },
+      {
+        "id": "pkt-link-7",
+        "source": "BRANCH_3",
+        "sourceId": "save-ref-id:18019411079550062952",
+        "sourcePort": "Gig1/0/2",
+        "target": "PC2",
+        "targetId": "save-ref-id:5876699219045530577",
+        "targetPort": "Fa0"
+      },
+      {
+        "id": "pkt-link-8",
+        "source": "BRANCH_4",
+        "sourceId": "save-ref-id:8240193444026245300",
+        "sourcePort": "Gig1/0/2",
+        "target": "PC3",
+        "targetId": "save-ref-id:15622109114023469278",
+        "targetPort": "Fa0"
+      },
+      {
+        "id": "pkt-link-9",
+        "source": "MAIN_SWITCH",
+        "sourceId": "save-ref-id:11327357684303789730",
+        "sourcePort": "Gig1/0/5",
+        "target": "PC4",
+        "targetId": "save-ref-id:7206732833446271680",
+        "targetPort": "Fa0"
+      }
+    ],
+    "zones": [],
+    "labels": [
+      {
+        "kind": "label",
+        "x": 375.0,
+        "y": 290.0,
+        "z": 40002,
+        "width": 94.1,
+        "height": 64,
+        "lines": [
+          "VLAN 3",
+          "name SALES",
+          "VLAN 4",
+          "name CCTV_1"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 552.0,
+        "y": 343.0,
+        "z": 40003,
+        "width": 94.1,
+        "height": 64,
+        "lines": [
+          "VLAN 5",
+          "name HR",
+          "VLAN 6",
+          "name CCTV_2"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 779.0,
+        "y": 360.0,
+        "z": 40004,
+        "width": 94.1,
+        "height": 64,
+        "lines": [
+          "VLAN 7",
+          "name MANOJ",
+          "VLAN 8",
+          "name CCTV_3"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 1155.0,
+        "y": 269.0,
+        "z": 40005,
+        "width": 94.1,
+        "height": 64,
+        "lines": [
+          "VLAN 9",
+          "name KUMAR",
+          "VLAN 10",
+          "name CCTV_4"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 46.0,
+        "y": 15.0,
+        "z": 40014,
+        "width": 243.2,
+        "height": 232,
+        "lines": [
+          "VLAN 3  ip add: 192.168.3.100",
+          "name SALES",
+          "VLAN 4  ip add 192.168.4.100",
+          "name CCTV_1",
+          "VLAN 5  ip add: 192.168.5.100",
+          "name HR",
+          "VLAN 6  ip add: 192.168.6.100",
+          "name CCTV_2",
+          "VLAN 7  ip add: 192.168.7.100",
+          "name MANOJ",
+          "VLAN 8  ip add: 192.168.8.100",
+          "name CCTV_3",
+          "VLAN 9  ip add: 192.168.9.100",
+          "name KUMAR",
+          "VLAN 10  ip add : 192.168.10.100",
+          "name CCTV_4"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 450.0,
+        "y": 477.0,
+        "z": 40015,
+        "width": 94.1,
+        "height": 22,
+        "lines": [
+          "192.168.3.1"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 621.0,
+        "y": 509.0,
+        "z": 40016,
+        "width": 94.1,
+        "height": 22,
+        "lines": [
+          "192.168.5.1"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 866.0,
+        "y": 502.0,
+        "z": 40017,
+        "width": 94.1,
+        "height": 22,
+        "lines": [
+          "192.168.7.1"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 1053.0,
+        "y": 486.0,
+        "z": 40018,
+        "width": 94.1,
+        "height": 22,
+        "lines": [
+          "192.168.9.1"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 696.0,
+        "y": 30.0,
+        "z": 40019,
+        "width": 193.5,
+        "height": 36,
+        "lines": [
+          "VLAN 100  192.168.100.100",
+          "name SERVER"
+        ]
+      },
+      {
+        "kind": "label",
+        "x": 1018.0,
+        "y": 87.0,
+        "z": 40020,
+        "width": 108.3,
+        "height": 22,
+        "lines": [
+          "192.168.100.1"
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "label": "MAIN_SWITCH (Running Config)",
+        "text": "hostname MAIN_SWITCH\n!\nspanning-tree mode pvst\n!\ninterface GigabitEthernet1/0/1\n switchport mode trunk\n!\ninterface GigabitEthernet1/0/2\n switchport mode trunk\n!\ninterface GigabitEthernet1/0/3\n switchport mode trunk\n!\ninterface GigabitEthernet1/0/4\n switchport mode trunk\n!\ninterface GigabitEthernet1/0/5\n switchport access vlan 100\n switchport mode access\n!\ninterface Vlan1\n no ip address\n shutdown\n!\ninterface Vlan3\n mac-address 000a.f394.8501\n ip address 192.168.3.100 255.255.255.0\n!\ninterface Vlan4\n mac-address 000a.f394.8502\n ip address 192.168.4.100 255.255.255.0\n!\ninterface Vlan5\n mac-address 000a.f394.8503\n ip address 192.168.5.100 255.255.255.0\n!\ninterface Vlan6\n mac-address 000a.f394.8504\n ip address 192.168.6.100 255.255.255.0\n!\ninterface Vlan7\n mac-address 000a.f394.8505\n ip address 192.168.7.100 255.255.255.0\n!\ninterface Vlan8\n mac-address 000a.f394.8506\n ip address 192.168.8.100 255.255.255.0\n!\ninterface Vlan9\n mac-address 000a.f394.8507\n ip address 192.168.9.100 255.255.255.0\n!\ninterface Vlan10\n mac-address 000a.f394.8508\n ip address 192.168.10.100 255.255.255.0\n!\ninterface Vlan100\n mac-address 000a.f394.8509\n ip address 192.168.100.100 255.255.255.0\n!\nend"
+      },
+      {
+        "label": "BRANCH_1 (Running Config)",
+        "text": "hostname BRANCH_1\n!\nspanning-tree mode pvst\n!\ninterface GigabitEthernet1/0/1\n switchport mode trunk\n!\ninterface GigabitEthernet1/0/2\n switchport access vlan 3\n switchport mode access\n!\ninterface GigabitEthernet1/0/3\n switchport access vlan 3\n switchport mode access\n!\ninterface GigabitEthernet1/0/4\n switchport access vlan 3\n switchport mode access\n!\ninterface GigabitEthernet1/0/5\n switchport access vlan 3\n switchport mode access\n!\ninterface GigabitEthernet1/0/6\n switchport access vlan 3\n switchport mode access\n!\ninterface GigabitEthernet1/0/7\n switchport access vlan 3\n switchport mode access\n!\ninterface GigabitEthernet1/0/8\n switchport access vlan 3\n switchport mode access\n!\ninterface GigabitEthernet1/0/9\n switchport access vlan 3\n switchport mode access\n!\ninterface GigabitEthernet1/0/10\n switchport access vlan 3\n switchport mode access\n!\ninterface GigabitEthernet1/0/11\n switchport access vlan 4\n switchport mode access\n!\ninterface GigabitEthernet1/0/12\n switchport access vlan 4\n switchport mode access\n!\ninterface GigabitEthernet1/0/13\n switchport access vlan 4\n switchport mode access\n!\ninterface GigabitEthernet1/0/14\n switchport access vlan 4\n switchport mode access\n!\ninterface GigabitEthernet1/0/15\n switchport access vlan 4\n switchport mode access\n!\ninterface GigabitEthernet1/0/16\n switchport access vlan 4\n switchport mode access\n!\ninterface GigabitEthernet1/0/17\n switchport access vlan 4\n switchport mode access\n!\ninterface GigabitEthernet1/0/18\n switchport access vlan 4\n switchport mode access\n!\ninterface GigabitEthernet1/0/19\n switchport access vlan 4\n switchport mode access\n!\ninterface GigabitEthernet1/0/20\n switchport access vlan 4\n switchport mode access\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "BRANCH_2 (Running Config)",
+        "text": "hostname BRANCH_2\n!\nspanning-tree mode pvst\n!\ninterface GigabitEthernet1/0/1\n switchport mode trunk\n!\ninterface GigabitEthernet1/0/2\n switchport access vlan 5\n switchport mode access\n!\ninterface GigabitEthernet1/0/3\n switchport access vlan 5\n switchport mode access\n!\ninterface GigabitEthernet1/0/4\n switchport access vlan 5\n switchport mode access\n!\ninterface GigabitEthernet1/0/5\n switchport access vlan 5\n switchport mode access\n!\ninterface GigabitEthernet1/0/6\n switchport access vlan 5\n switchport mode access\n!\ninterface GigabitEthernet1/0/7\n switchport access vlan 5\n switchport mode access\n!\ninterface GigabitEthernet1/0/8\n switchport access vlan 5\n switchport mode access\n!\ninterface GigabitEthernet1/0/9\n switchport access vlan 5\n switchport mode access\n!\ninterface GigabitEthernet1/0/10\n switchport access vlan 5\n switchport mode access\n!\ninterface GigabitEthernet1/0/11\n switchport access vlan 6\n switchport mode access\n!\ninterface GigabitEthernet1/0/12\n switchport access vlan 6\n switchport mode access\n!\ninterface GigabitEthernet1/0/13\n switchport access vlan 6\n switchport mode access\n!\ninterface GigabitEthernet1/0/14\n switchport access vlan 6\n switchport mode access\n!\ninterface GigabitEthernet1/0/15\n switchport access vlan 6\n switchport mode access\n!\ninterface GigabitEthernet1/0/16\n switchport access vlan 6\n switchport mode access\n!\ninterface GigabitEthernet1/0/17\n switchport access vlan 6\n switchport mode access\n!\ninterface GigabitEthernet1/0/18\n switchport access vlan 6\n switchport mode access\n!\ninterface GigabitEthernet1/0/19\n switchport access vlan 6\n switchport mode access\n!\ninterface GigabitEthernet1/0/20\n switchport access vlan 6\n switchport mode access\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "BRANCH_3 (Running Config)",
+        "text": "hostname BRANCH_3\n!\nspanning-tree mode pvst\n!\ninterface GigabitEthernet1/0/1\n switchport mode trunk\n!\ninterface GigabitEthernet1/0/2\n switchport access vlan 7\n switchport mode access\n!\ninterface GigabitEthernet1/0/3\n switchport access vlan 7\n switchport mode access\n!\ninterface GigabitEthernet1/0/4\n switchport access vlan 7\n switchport mode access\n!\ninterface GigabitEthernet1/0/5\n switchport access vlan 7\n switchport mode access\n!\ninterface GigabitEthernet1/0/6\n switchport access vlan 7\n switchport mode access\n!\ninterface GigabitEthernet1/0/7\n switchport access vlan 7\n switchport mode access\n!\ninterface GigabitEthernet1/0/8\n switchport access vlan 7\n switchport mode access\n!\ninterface GigabitEthernet1/0/9\n switchport access vlan 7\n switchport mode access\n!\ninterface GigabitEthernet1/0/10\n switchport access vlan 7\n switchport mode access\n!\ninterface GigabitEthernet1/0/11\n switchport access vlan 8\n switchport mode access\n!\ninterface GigabitEthernet1/0/12\n switchport access vlan 8\n switchport mode access\n!\ninterface GigabitEthernet1/0/13\n switchport access vlan 8\n switchport mode access\n!\ninterface GigabitEthernet1/0/14\n switchport access vlan 8\n switchport mode access\n!\ninterface GigabitEthernet1/0/15\n switchport access vlan 8\n switchport mode access\n!\ninterface GigabitEthernet1/0/16\n switchport access vlan 8\n switchport mode access\n!\ninterface GigabitEthernet1/0/17\n switchport access vlan 8\n switchport mode access\n!\ninterface GigabitEthernet1/0/18\n switchport access vlan 8\n switchport mode access\n!\ninterface GigabitEthernet1/0/19\n switchport access vlan 8\n switchport mode access\n!\ninterface GigabitEthernet1/0/20\n switchport access vlan 8\n switchport mode access\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      },
+      {
+        "label": "BRANCH_4 (Running Config)",
+        "text": "hostname BRANCH_4\n!\nspanning-tree mode pvst\n!\ninterface GigabitEthernet1/0/1\n switchport mode trunk\n!\ninterface GigabitEthernet1/0/2\n switchport access vlan 9\n switchport mode access\n!\ninterface GigabitEthernet1/0/3\n switchport access vlan 9\n switchport mode access\n!\ninterface GigabitEthernet1/0/4\n switchport access vlan 9\n switchport mode access\n!\ninterface GigabitEthernet1/0/5\n switchport access vlan 9\n switchport mode access\n!\ninterface GigabitEthernet1/0/6\n switchport access vlan 9\n switchport mode access\n!\ninterface GigabitEthernet1/0/7\n switchport access vlan 9\n switchport mode access\n!\ninterface GigabitEthernet1/0/8\n switchport access vlan 9\n switchport mode access\n!\ninterface GigabitEthernet1/0/9\n switchport access vlan 9\n switchport mode access\n!\ninterface GigabitEthernet1/0/10\n switchport access vlan 9\n switchport mode access\n!\ninterface GigabitEthernet1/0/11\n switchport access vlan 10\n switchport mode access\n!\ninterface GigabitEthernet1/0/12\n switchport access vlan 10\n switchport mode access\n!\ninterface GigabitEthernet1/0/13\n switchport access vlan 10\n switchport mode access\n!\ninterface GigabitEthernet1/0/14\n switchport access vlan 10\n switchport mode access\n!\ninterface GigabitEthernet1/0/15\n switchport access vlan 10\n switchport mode access\n!\ninterface GigabitEthernet1/0/16\n switchport access vlan 10\n switchport mode access\n!\ninterface GigabitEthernet1/0/17\n switchport access vlan 10\n switchport mode access\n!\ninterface GigabitEthernet1/0/18\n switchport access vlan 10\n switchport mode access\n!\ninterface GigabitEthernet1/0/19\n switchport access vlan 10\n switchport mode access\n!\ninterface GigabitEthernet1/0/20\n switchport access vlan 10\n switchport mode access\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nend"
+      }
+    ]
+  },
+  {
     "slug": "nat-static-dynamic-pat",
     "fileName": "nat-static-dynamic-pat.gns3",
     "gns3Name": "NAT  (STATIC,DYNAMIC,PAT)",

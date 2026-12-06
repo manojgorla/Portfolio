@@ -58,6 +58,26 @@
       "ping 192.168.2.2"
     ]
   },
+  "Real_time_BMS_project": {
+    "title": "Real-Time BMS Campus Network: Multi-VLAN & SVI Routing",
+    "subtitle": "Cisco 3650-24PS Core-to-Branch Switching · 9 VLANs (Departments, CCTV & Server) + L3 SVIs",
+    "category": "Switching & VLANs",
+    "featured": true,
+    "protocols": ["VLAN", "SVI / Inter-VLAN", "802.1Q Trunk", "PVST+", "Packet Tracer"],
+    "summary": "Designed a Building Management System (BMS) campus network in Cisco Packet Tracer using five Catalyst 3650-24PS multilayer switches—connecting MAIN_SWITCH to four branch switches (BRANCH_1–BRANCH_4) via 802.1Q trunks with Layer 3 SVI routing across departmental LANs, CCTV subnets, and SERVER VLAN 100.",
+    "highlights": [
+      "Configured MAIN_SWITCH with `ip routing`, PVST+, and 9 Switched Virtual Interfaces (SVIs): VLAN 3 SALES (192.168.3.100), VLAN 4 CCTV_1 (192.168.4.100), VLAN 5 HR (192.168.5.100), VLAN 6 CCTV_2 (192.168.6.100), VLAN 7 MANOJ (192.168.7.100), VLAN 8 CCTV_3 (192.168.8.100), VLAN 9 KUMAR (192.168.9.100), VLAN 10 CCTV_4 (192.168.10.100), and VLAN 100 SERVER (192.168.100.100).",
+      "Segmented each branch 3650-24PS switch (BRANCH_1–BRANCH_4) with Gig1/0/1 802.1Q trunk uplinks, Gig1/0/2–10 assigned to departmental user VLANs, and Gig1/0/11–20 dedicated to isolated CCTV surveillance VLANs.",
+      "Connected department endpoints (PC0 192.168.3.1, PC1 192.168.5.1, PC2 192.168.7.1, PC3 192.168.9.1) through core SVIs to the central SERVER host PC4 (192.168.100.1) on MAIN_SWITCH Gig1/0/5."
+    ],
+    "verification": [
+      "show vlan brief",
+      "show interfaces trunk",
+      "show ip interface brief",
+      "show ip route",
+      "show spanning-tree"
+    ]
+  },
   "nat-static-dynamic-pat": {
     "title": "Enterprise NAT Suite: Static NAT, Dynamic NAT & PAT (Overload)",
     "subtitle": "26-Node Multi-Segment Address Translation Lab (Private ↔ Public IPv4)",

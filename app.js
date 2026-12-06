@@ -358,11 +358,15 @@
         <path d="M${cx - 10} ${cy + 5} L${cx + 10} ${cy + 5} M${cx + 6} ${cy + 2} L${cx + 10} ${cy + 5} L${cx + 6} ${cy + 8}" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       `;
     } else if (role === "switch") {
+      const isL3 = node.nodeType === "multilayer_switch";
+      const strokeMain = isL3 ? "#22d3ee" : "#34d399";
+      const fillMain = isL3 ? "#0c2538" : "#0b2c2a";
       glyph = `
-        <rect class="node-ring" x="${cx - 30}" y="${cy - 20}" width="60" height="40" rx="10" fill="none" stroke="#34d399" stroke-width="2.5" stroke-dasharray="4 3" />
-        <rect x="${cx - 24}" y="${cy - 14}" width="48" height="28" rx="6" fill="#0b2c2a" stroke="#34d399" stroke-width="2" />
+        <rect class="node-ring" x="${cx - 30}" y="${cy - 20}" width="60" height="40" rx="10" fill="none" stroke="${strokeMain}" stroke-width="2.5" stroke-dasharray="4 3" />
+        <rect x="${cx - 24}" y="${cy - 14}" width="48" height="28" rx="6" fill="${fillMain}" stroke="${strokeMain}" stroke-width="2" />
         <path d="M${cx - 14} ${cy - 4} L${cx + 14} ${cy - 4} M${cx + 10} ${cy - 7} L${cx + 14} ${cy - 4} L${cx + 10} ${cy - 1}" fill="none" stroke="#a7f3d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M${cx + 14} ${cy + 5} L${cx - 14} ${cy + 5} M${cx - 10} ${cy + 2} L${cx - 14} ${cy + 5} L${cx - 10} ${cy + 8}" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        ${isL3 ? `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#0c2538" stroke="#34d399" stroke-width="1.4" />` : ""}
       `;
     } else {
       glyph = `
@@ -373,10 +377,13 @@
       `;
     }
 
+    const labelWidth = Math.max(52, name.length * 7.4 + 14);
+    const labelX = cx - labelWidth / 2;
+
     return `
       <g class="topo-node ${isSelected ? "selected" : ""}" data-node-id="${escapeHtml(id)}">
         ${glyph}
-        <rect x="${cx - 26}" y="${cy + 23}" width="52" height="18" rx="5" fill="#03040a" fill-opacity="0.9" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+        <rect x="${labelX}" y="${cy + 23}" width="${labelWidth}" height="18" rx="5" fill="#03040a" fill-opacity="0.9" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
         <text x="${cx}" y="${cy + 35}" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="700" font-family="Consolas, monospace">${escapeHtml(name)}</text>
       </g>
     `;
@@ -415,10 +422,14 @@
         const p2x = b.cx - dx * 0.27;
         const p2y = b.cy - dy * 0.27;
 
+        const p1w = link.sourcePort ? Math.max(32, link.sourcePort.length * 6.1 + 10) : 32;
+        const p2w = link.targetPort ? Math.max(32, link.targetPort.length * 6.1 + 10) : 32;
+        const isTrunk = a.nodeType === "multilayer_switch" && b.nodeType === "multilayer_switch";
+
         const portLabels = interactive
           ? `
-            ${link.sourcePort ? `<g pointer-events="none"><rect x="${p1x - 16}" y="${p1y - 9}" width="32" height="16" rx="4" fill="#060914" stroke="rgba(34,211,238,0.45)" stroke-width="1"/><text x="${p1x}" y="${p1y + 2}" text-anchor="middle" fill="#a5f3fc" font-size="9" font-family="Consolas, monospace">${escapeHtml(link.sourcePort)}</text></g>` : ""}
-            ${link.targetPort ? `<g pointer-events="none"><rect x="${p2x - 16}" y="${p2y - 9}" width="32" height="16" rx="4" fill="#060914" stroke="rgba(34,211,238,0.45)" stroke-width="1"/><text x="${p2x}" y="${p2y + 2}" text-anchor="middle" fill="#a5f3fc" font-size="9" font-family="Consolas, monospace">${escapeHtml(link.targetPort)}</text></g>` : ""}
+            ${link.sourcePort ? `<g pointer-events="none"><rect x="${p1x - p1w / 2}" y="${p1y - 9}" width="${p1w}" height="16" rx="4" fill="#060914" stroke="rgba(34,211,238,0.45)" stroke-width="1"/><text x="${p1x}" y="${p1y + 2}" text-anchor="middle" fill="#a5f3fc" font-size="9" font-family="Consolas, monospace">${escapeHtml(link.sourcePort)}</text></g>` : ""}
+            ${link.targetPort ? `<g pointer-events="none"><rect x="${p2x - p2w / 2}" y="${p2y - 9}" width="${p2w}" height="16" rx="4" fill="#060914" stroke="rgba(34,211,238,0.45)" stroke-width="1"/><text x="${p2x}" y="${p2y + 2}" text-anchor="middle" fill="#a5f3fc" font-size="9" font-family="Consolas, monospace">${escapeHtml(link.targetPort)}</text></g>` : ""}
           `
           : "";
 
@@ -426,7 +437,8 @@
           <line
             class="topo-link ${isHighlighted ? "highlighted" : ""} ${isDimmed ? "dimmed" : ""}"
             x1="${a.cx}" y1="${a.cy}" x2="${b.cx}" y2="${b.cy}"
-            stroke="#64748b" stroke-width="2.2" stroke-linecap="round"
+            stroke="${isTrunk ? "#38bdf8" : "#64748b"}" stroke-width="2.2" stroke-linecap="round"
+            ${isTrunk ? 'stroke-dasharray="6 4"' : ""}
           />
           ${portLabels}
         `;
@@ -516,6 +528,20 @@
         <rect x="230" y="88" width="60" height="64" rx="10" fill="rgba(139,92,246,0.08)" stroke="rgba(139,92,246,0.45)" stroke-width="1.2" />
         <circle cx="140" cy="120" r="8" fill="#22d3ee" fill-opacity="0.55" />
         <circle cx="260" cy="120" r="8" fill="#a855f7" fill-opacity="0.55" />
+      `;
+    } else if (slug.toLowerCase().includes("bms") || slug.includes("vlan") || slug.includes("svi")) {
+      // Core Multilayer Switch -> 802.1Q Trunks -> Departmental & CCTV VLANs
+      motif = `
+        <circle cx="200" cy="80" r="24" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="1.5" />
+        <rect x="184" y="70" width="32" height="20" rx="5" fill="#0c2538" stroke="#34d399" stroke-width="1.4" />
+        <line x1="200" y1="90" x2="112" y2="152" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="5 4" class="hud-flow" />
+        <line x1="200" y1="90" x2="170" y2="152" stroke="#34d399" stroke-width="1.4" stroke-dasharray="5 4" class="hud-flow" />
+        <line x1="200" y1="90" x2="230" y2="152" stroke="#a855f7" stroke-width="1.4" stroke-dasharray="5 4" class="hud-flow" />
+        <line x1="200" y1="90" x2="288" y2="152" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5 4" class="hud-flow" />
+        <rect x="96" y="152" width="32" height="18" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.3" />
+        <rect x="154" y="152" width="32" height="18" rx="4" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.3" />
+        <rect x="214" y="152" width="32" height="18" rx="4" fill="rgba(168,85,247,0.14)" stroke="#a855f7" stroke-width="1.3" />
+        <rect x="272" y="152" width="32" height="18" rx="4" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="1.3" />
       `;
     } else if (slug.includes("ssh") || slug.includes("tcp")) {
       // TCP 3-Way Handshake & SSH Encrypted Channel
@@ -718,6 +744,7 @@
     const dl = document.getElementById("modal-download");
     dl.href = `labs/${encodeURIComponent(lab.fileName)}`;
     dl.setAttribute("download", lab.fileName);
+    dl.textContent = lab.fileName.endsWith(".pkt") ? "Download .pkt" : "Download .gns3";
 
     document.getElementById("modal-highlights").innerHTML = (lab.highlights || [])
       .map((item) => `<li>${escapeHtml(item)}</li>`)
